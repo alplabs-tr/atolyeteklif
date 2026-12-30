@@ -6,380 +6,184 @@
   <title>AtölyeTeklif — Hızlı Maliyet &amp; Teklif Hesaplama</title>
   <style>
     :root {
-      --navy: #0f172a;
-      --navy-2: #1e293b;
-      --navy-3: #334155;
-      --bg: #f1f5f9;
-      --surface: #ffffff;
-      --surface-2: #f8fafc;
-      --border: #e2e8f0;
-      --border-strong: #cbd5e1;
-      --text: #0f172a;
-      --text-muted: #64748b;
-      --amber: #d97706;
-      --amber-2: #ea580c;
-      --amber-soft: #fff7ed;
-      --amber-border: #fed7aa;
-      --green: #16a34a;
-      --green-dark: #15803d;
-      --green-soft: #f0fdf4;
-      --blue: #2563eb;
-      --blue-soft: #eff6ff;
-      --red: #dc2626;
-      --red-soft: #fef2f2;
-      --purple: #7c3aed;
-      --radius: 14px;
-      --radius-sm: 10px;
+      --navy: #0f172a; --navy-2: #1e293b; --navy-3: #334155;
+      --bg: #f1f5f9; --surface: #ffffff; --surface-2: #f8fafc;
+      --border: #e2e8f0; --border-strong: #cbd5e1;
+      --text: #0f172a; --text-muted: #64748b;
+      --amber: #d97706; --amber-2: #ea580c; --amber-soft: #fff7ed; --amber-border: #fed7aa;
+      --green: #16a34a; --green-dark: #15803d; --green-soft: #f0fdf4;
+      --blue: #2563eb; --blue-soft: #eff6ff;
+      --red: #dc2626; --red-soft: #fef2f2;
+      --radius: 14px; --radius-sm: 10px;
       --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
       --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
-      --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.14);
     }
-
     *, *::before, *::after { box-sizing: border-box; }
-
     html, body {
-      margin: 0;
-      padding: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
-      font-size: 14px;
-      line-height: 1.45;
-      -webkit-font-smoothing: antialiased;
+      margin: 0; padding: 0; background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 14px; line-height: 1.45;
     }
-
     button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
 
-    /* Giriş Ekranı */
+    /* Auth */
+    .auth-loading {
+      position: fixed; inset: 0; z-index: 210; background: var(--navy); color: #fff;
+      display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px;
+    }
     .auth-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 200;
+      position: fixed; inset: 0; z-index: 200;
       background: radial-gradient(circle at top right, #1e293b 0%, #0f172a 60%, #020617 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
+      display: flex; align-items: center; justify-content: center; padding: 20px;
     }
     .auth-card {
-      background: #fff;
-      width: min(400px, 100%);
-      border-radius: 18px;
-      padding: 32px 26px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      background: #fff; width: min(400px, 100%); border-radius: 18px;
+      padding: 32px 26px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
     }
-    .auth-brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 22px;
+    .auth-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--amber), var(--amber-2));
+      display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 900; font-size: 17px;
     }
     .auth-title { font-size: 20px; font-weight: 800; color: var(--navy); margin: 0; }
     .auth-sub { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
     .auth-error {
-      background: var(--red-soft);
-      border: 1px solid #fecaca;
-      color: var(--red);
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 9px 12px;
-      border-radius: 10px;
-      margin-bottom: 14px;
-      display: none;
-    }
-    .auth-loading {
-      position: fixed;
-      inset: 0;
-      z-index: 210;
-      background: var(--navy);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 15px;
+      background: var(--red-soft); border: 1px solid #fecaca; color: var(--red);
+      font-size: 12.5px; font-weight: 600; padding: 9px 12px; border-radius: 10px;
+      margin-bottom: 14px; display: none;
     }
 
+    /* Topbar */
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: var(--navy);
-      color: #fff;
+      position: sticky; top: 0; z-index: 40; background: var(--navy); color: #fff;
       box-shadow: 0 4px 18px rgba(15, 23, 42, 0.22);
     }
     .topbar-inner {
-      max-width: 1420px;
-      margin: 0 auto;
-      padding: 10px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      max-width: 1420px; margin: 0 auto; padding: 10px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
     .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-    .brand-mark {
-      width: 38px; height: 38px; border-radius: 10px;
-      background: linear-gradient(135deg, var(--amber), var(--amber-2));
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.35); flex-shrink: 0;
-    }
-    .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
-    .brand-title { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 7px; }
-    .brand-sub { font-size: 11px; color: #94a3b8; margin-top: 2px; }
-    .plan-pill {
-      font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
-      padding: 2px 7px; border-radius: 999px;
-      background: rgba(148, 163, 184, 0.2); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.3);
-    }
-    .plan-pill.pro { background: linear-gradient(135deg, var(--amber), var(--amber-2)); color: #fff; border-color: transparent; }
-
+    .brand-title { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 11px; color: #94a3b8; }
     .nav-tabs {
       display: flex; align-items: center; gap: 4px;
-      background: rgba(255, 255, 255, 0.06); padding: 4px; border-radius: 12px;
-      overflow-x: auto; max-width: 100%;
+      background: rgba(255, 255, 255, 0.06); padding: 4px; border-radius: 12px; overflow-x: auto;
     }
     .nav-tab {
-      border: 0; background: transparent; color: #cbd5e1;
-      padding: 8px 13px; border-radius: 9px; font-weight: 600; font-size: 13px;
-      display: inline-flex; align-items: center; gap: 7px; cursor: pointer; white-space: nowrap; transition: all 0.16s ease;
+      border: 0; background: transparent; color: #cbd5e1; padding: 8px 13px; border-radius: 9px;
+      font-weight: 600; font-size: 13px; display: inline-flex; align-items: center; gap: 7px; cursor: pointer; white-space: nowrap;
     }
     .nav-tab:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
-    .nav-tab.active { background: #fff; color: var(--navy); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18); }
+    .nav-tab.active { background: #fff; color: var(--navy); }
     .nav-badge { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: var(--amber); color: #fff; }
-
-    .topbar-right { display: flex; align-items: center; gap: 8px; }
-    .quota-chip {
-      font-size: 12px; background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.12); color: #e2e8f0;
-      padding: 6px 10px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
-    }
-    .quota-chip strong { color: #fbbf24; }
     .logout-btn {
       font-size: 12px; font-weight: 700; background: rgba(239, 68, 68, 0.18);
-      border: 1px solid rgba(239, 68, 68, 0.35); color: #fca5a5;
-      padding: 6px 11px; border-radius: 999px; cursor: pointer;
+      border: 1px solid rgba(239, 68, 68, 0.35); color: #fca5a5; padding: 6px 11px; border-radius: 999px; cursor: pointer;
     }
-    .logout-btn:hover { background: rgba(239, 68, 68, 0.3); color: #fff; }
 
-    .container { max-width: 1420px; margin: 0 auto; padding: 18px 16px 96px; }
+    /* Main */
+    .container { max-width: 1420px; margin: 0 auto; padding: 18px 16px 80px; }
     .tab-view { display: none; }
     .tab-view.active { display: block; }
-
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow-sm); }
-    .card + .card { margin-top: 16px; }
-    .card-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
-    .card-title { font-size: 15px; font-weight: 700; color: var(--navy); display: inline-flex; align-items: center; gap: 8px; margin: 0; }
-    .card-title svg { color: var(--amber); flex-shrink: 0; }
-    .card-sub { font-size: 12px; color: var(--text-muted); }
-
     .workspace-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 18px; align-items: start; }
     .right-sticky { position: sticky; top: 76px; }
-
-    .templates-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tpl-btn {
-      border: 1px solid var(--border); background: var(--surface-2); color: var(--navy-2);
-      padding: 8px 12px; border-radius: 999px; font-size: 13px; font-weight: 600;
-      display: inline-flex; align-items: center; gap: 7px; cursor: pointer; transition: all 0.16s ease;
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px; box-shadow: var(--shadow-sm); margin-bottom: 16px;
     }
-    .tpl-btn:hover { border-color: var(--amber-border); background: var(--amber-soft); color: var(--amber-2); }
-    .tpl-btn.active { background: var(--navy); border-color: var(--navy); color: #fff; box-shadow: 0 3px 10px rgba(15, 23, 42, 0.2); }
-
+    .card-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .card-title { font-size: 15px; font-weight: 700; color: var(--navy); margin: 0; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-
     .field { display: flex; flex-direction: column; gap: 5px; }
-    .field.span-2 { grid-column: span 2; }
-    .field label { font-size: 12px; font-weight: 600; color: var(--navy-3); display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .field label { font-size: 12px; font-weight: 600; color: var(--navy-3); }
     .input, select, textarea {
       width: 100%; border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
-      background: #fff; padding: 9px 11px; outline: none; transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      background: #fff; padding: 8px 10px; outline: none;
     }
-    .input:focus, select:focus, textarea:focus { border-color: var(--amber); box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15); }
-    textarea { resize: vertical; min-height: 76px; }
-    .input-sm { padding: 7px 9px; font-size: 13px; }
+    .input:focus, select:focus, textarea:focus { border-color: var(--amber); box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.14); }
+    textarea { resize: vertical; min-height: 70px; }
 
+    /* Templates & Helpers */
+    .templates-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tpl-btn {
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--navy-2);
+      padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .tpl-btn.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .seg-group { display: inline-flex; background: var(--bg); border: 1px solid var(--border); border-radius: 9px; padding: 2px; gap: 2px; }
+    .seg-btn { border: 0; background: transparent; padding: 5px 10px; border-radius: 7px; font-size: 12px; font-weight: 600; color: var(--text-muted); cursor: pointer; }
+    .seg-btn.active { background: var(--navy); color: #fff; }
     .metrics-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border); }
-    .metric-badge { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 7px 12px; display: inline-flex; align-items: center; gap: 8px; font-size: 12px; }
-    .metric-badge span { color: var(--text-muted); }
-    .metric-badge strong { color: var(--navy); font-size: 13px; }
-
+    .metric-badge { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 6px 12px; font-size: 12px; }
     .helper-box {
       margin-top: 12px; background: var(--amber-soft); border: 1px solid var(--amber-border);
       border-radius: 12px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
-    .helper-box-title { font-size: 12px; font-weight: 700; color: #9a3412; display: flex; align-items: center; gap: 6px; }
-    .helper-box-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
-    .seg-group { display: inline-flex; background: var(--bg); border: 1px solid var(--border); border-radius: 9px; padding: 2px; gap: 2px; }
-    .seg-btn { border: 0; background: transparent; padding: 5px 10px; border-radius: 7px; font-size: 12px; font-weight: 600; color: var(--text-muted); cursor: pointer; transition: all 0.15s ease; }
-    .seg-btn.active { background: var(--navy); color: #fff; }
-
-    .items-table-wrap { overflow-x: auto; margin: 0 -4px; padding: 0 4px; }
-    .items-table { width: 100%; border-collapse: separate; border-spacing: 0 8px; min-width: 580px; }
-    .items-table th { text-align: left; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); padding: 0 6px 4px; }
-    .items-table td { background: var(--surface-2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 6px; vertical-align: middle; }
-    .items-table td:first-child { border-left: 1px solid var(--border); border-top-left-radius: 10px; border-bottom-left-radius: 10px; }
-    .items-table td:last-child { border-right: 1px solid var(--border); border-top-right-radius: 10px; border-bottom-right-radius: 10px; }
-    .line-total { font-weight: 700; color: var(--navy); white-space: nowrap; text-align: right; padding-right: 8px; }
-    .auto-hint { font-size: 10px; color: var(--amber-2); font-weight: 600; margin-top: 2px; }
-
-    .slider-row { display: flex; align-items: center; gap: 10px; }
-    .slider-row input[type="range"] { flex: 1; accent-color: var(--amber); cursor: pointer; }
-    .slider-row .input { width: 78px; text-align: center; font-weight: 700; }
-
-    .quick-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-    .q-pill { border: 1px solid var(--border-strong); background: #fff; color: var(--navy-2); font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; cursor: pointer; transition: all 0.14s ease; }
-    .q-pill:hover { border-color: var(--amber); color: var(--amber-2); background: var(--amber-soft); }
-    .q-pill.active { background: var(--amber); border-color: var(--amber); color: #fff; }
-
+    /* Buttons */
     .btn {
       border: 1px solid transparent; border-radius: 10px; padding: 9px 14px; font-size: 13px; font-weight: 700;
-      display: inline-flex; align-items: center; justify-content: center; gap: 7px; cursor: pointer; transition: all 0.15s ease; white-space: nowrap;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; white-space: nowrap;
     }
-    .btn:active { transform: translateY(1px); }
-    .btn-primary { background: linear-gradient(135deg, var(--amber), var(--amber-2)); color: #fff; box-shadow: 0 3px 10px rgba(234, 88, 12, 0.25); }
-    .btn-primary:hover { filter: brightness(1.05); }
+    .btn-primary { background: linear-gradient(135deg, var(--amber), var(--amber-2)); color: #fff; }
     .btn-navy { background: var(--navy); color: #fff; }
-    .btn-navy:hover { background: var(--navy-2); }
-    .btn-whatsapp { background: var(--green); color: #fff; box-shadow: 0 3px 10px rgba(22, 163, 74, 0.25); }
-    .btn-whatsapp:hover { background: var(--green-dark); }
+    .btn-whatsapp { background: var(--green); color: #fff; }
     .btn-outline { background: #fff; border-color: var(--border-strong); color: var(--navy-2); }
-    .btn-outline:hover { background: var(--surface-2); border-color: var(--navy-3); }
     .btn-danger-soft { background: var(--red-soft); color: var(--red); border-color: #fecaca; }
-    .btn-danger-soft:hover { background: #fee2e2; }
-    .btn-icon { width: 32px; height: 32px; padding: 0; border-radius: 8px; background: transparent; border: 1px solid transparent; color: var(--text-muted); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
-    .btn-icon:hover { background: var(--red-soft); color: var(--red); }
     .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
 
-    .secret-panel { background: var(--navy); color: #fff; border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); margin-bottom: 16px; }
-    .secret-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    /* Items Table */
+    .items-table-wrap { overflow-x: auto; }
+    .items-table { width: 100%; border-collapse: separate; border-spacing: 0 6px; min-width: 520px; }
+    .items-table th { text-align: left; font-size: 11px; color: var(--text-muted); padding: 0 6px 4px; text-transform: uppercase; }
+    .items-table td { background: var(--surface-2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 6px; }
+    .items-table td:first-child { border-left: 1px solid var(--border); border-radius: 8px 0 0 8px; }
+    .items-table td:last-child { border-right: 1px solid var(--border); border-radius: 0 8px 8px 0; }
+
+    /* Secret panel & Paper */
+    .secret-panel { background: var(--navy); color: #fff; border-radius: var(--radius); padding: 16px; margin-bottom: 14px; }
     .secret-tag {
-      display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
-      color: #fbbf24; background: rgba(217, 119, 6, 0.18); border: 1px solid rgba(251, 191, 36, 0.35); padding: 3px 9px; border-radius: 999px;
+      display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase;
+      color: #fbbf24; background: rgba(217, 119, 6, 0.2); padding: 3px 9px; border-radius: 999px;
     }
-    .secret-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-    .kpi-box { background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 11px 12px; }
-    .kpi-box.highlight { background: rgba(22, 163, 74, 0.18); border-color: rgba(74, 222, 128, 0.35); }
-    .kpi-label { font-size: 11px; color: #cbd5e1; margin-bottom: 4px; }
-    .kpi-value { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
-    .kpi-sub { font-size: 11px; color: #86efac; margin-top: 2px; font-weight: 600; }
+    .secret-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+    .kpi-box { background: rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 10px; }
+    .kpi-box.highlight { background: rgba(22, 163, 74, 0.22); }
+    .kpi-label { font-size: 11px; color: #cbd5e1; }
+    .kpi-value { font-size: 16px; font-weight: 800; margin-top: 2px; }
 
-    .dist-bar { margin-top: 12px; height: 10px; border-radius: 999px; overflow: hidden; display: flex; background: rgba(255, 255, 255, 0.12); }
-    .dist-seg { height: 100%; transition: width 0.25s ease; }
-    .dist-legend { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 10px; font-size: 11px; color: #cbd5e1; }
-    .dist-legend span { display: inline-flex; align-items: center; gap: 5px; }
-    .dot { width: 8px; height: 8px; border-radius: 999px; display: inline-block; }
+    .action-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .quote-paper { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 24px; box-shadow: var(--shadow); }
+    .qp-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding-bottom: 14px; border-bottom: 2px solid var(--navy); flex-wrap: wrap; }
+    .qp-doc-title { font-size: 19px; font-weight: 900; color: var(--amber-2); margin: 0; }
+    .qp-info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 14px 0; }
+    .qp-info-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .qp-info-label { font-size: 10px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; }
+    .qp-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+    .qp-table th { background: var(--navy); color: #fff; text-align: left; padding: 8px; font-size: 11px; text-transform: uppercase; }
+    .qp-table td { padding: 8px; border-bottom: 1px solid var(--border); }
+    .qp-totals { margin-left: auto; width: min(280px, 100%); margin-top: 8px; }
+    .qp-total-row { display: flex; justify-content: space-between; padding: 4px 2px; font-size: 13px; }
+    .qp-grand-total { display: flex; justify-content: space-between; background: var(--navy); color: #fff; padding: 10px 12px; border-radius: 10px; font-weight: 800; font-size: 15px; margin-top: 6px; }
+    .qp-box { margin-top: 12px; padding: 10px 12px; border-radius: 10px; font-size: 12px; }
 
-    .action-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
-    .action-bar-sub { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; padding: 8px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+    /* History */
+    .history-table { width: 100%; border-collapse: collapse; min-width: 680px; }
+    .history-table th { text-align: left; font-size: 11.5px; color: var(--text-muted); padding: 10px; background: var(--surface-2); border-bottom: 1px solid var(--border); }
+    .history-table td { padding: 10px; border-bottom: 1px solid var(--border); }
 
-    .switch-label { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: 12px; font-weight: 600; color: var(--navy-2); user-select: none; }
-    .switch { position: relative; width: 40px; height: 22px; flex-shrink: 0; }
-    .switch input { opacity: 0; width: 0; height: 0; }
-    .switch-track { position: absolute; inset: 0; background: #cbd5e1; border-radius: 999px; transition: background 0.18s ease; }
-    .switch-track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25); transition: transform 0.18s ease; }
-    .switch input:checked + .switch-track { background: var(--amber); }
-    .switch input:checked + .switch-track::after { transform: translateX(18px); }
-
-    .quote-paper { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 26px; box-shadow: var(--shadow); color: #0f172a; }
-    .qp-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding-bottom: 16px; border-bottom: 2px solid var(--navy); flex-wrap: wrap; }
-    .qp-brand { display: flex; align-items: flex-start; gap: 12px; }
-    .qp-logo { max-height: 54px; max-width: 120px; object-fit: contain; border-radius: 8px; border: 1px solid var(--border); padding: 3px; background: #fff; }
-    .qp-company-name { font-size: 18px; font-weight: 800; color: var(--navy); margin: 0 0 3px; }
-    .qp-company-meta { font-size: 12px; color: var(--text-muted); line-height: 1.4; }
-    .qp-doc-box { text-align: right; }
-    .qp-doc-title { font-size: 19px; font-weight: 900; letter-spacing: 0.06em; color: var(--amber-2); margin: 0 0 4px; }
-    .qp-doc-meta { font-size: 12px; color: var(--navy-3); line-height: 1.45; }
-
-    .qp-info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 16px 0; }
-    .qp-info-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px; }
-    .qp-info-label { font-size: 10px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
-    .qp-info-main { font-size: 14px; font-weight: 700; color: var(--navy); }
-    .qp-info-sub { font-size: 12px; color: var(--navy-3); margin-top: 2px; }
-
-    .qp-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 12.5px; }
-    .qp-table th { background: var(--navy); color: #fff; text-align: left; padding: 9px 10px; font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; }
-    .qp-table th:first-child { border-top-left-radius: 8px; }
-    .qp-table th:last-child { border-top-right-radius: 8px; text-align: right; }
-    .qp-table td { padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
-    .qp-table td:last-child { text-align: right; font-weight: 700; white-space: nowrap; }
-
-    .qp-totals { margin-left: auto; width: min(300px, 100%); margin-top: 10px; }
-    .qp-total-row { display: flex; justify-content: space-between; padding: 5px 4px; font-size: 13px; color: var(--navy-3); }
-    .qp-grand-total { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; padding: 11px 13px; border-radius: 10px; background: var(--navy); color: #fff; font-size: 16px; font-weight: 800; }
-    .qp-bank-box { margin-top: 14px; padding: 10px 12px; border-radius: 10px; background: var(--blue-soft); border: 1px solid #bfdbfe; font-size: 12px; color: #1e3a8a; }
-    .qp-notes { margin-top: 14px; padding: 10px 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); font-size: 12px; color: var(--navy-3); white-space: pre-line; }
-    .qp-watermark { margin-top: 16px; padding-top: 10px; border-top: 1px dashed var(--border-strong); text-align: center; font-size: 11px; color: var(--text-muted); }
-    .qp-watermark strong { color: var(--amber-2); }
-
-    .stats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
-    .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow-sm); }
-    .stat-label { font-size: 12px; color: var(--text-muted); font-weight: 600; }
-    .stat-value { font-size: 24px; font-weight: 800; color: var(--navy); margin-top: 4px; }
-
-    .status-badge { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; border: 1px solid transparent; }
-    .status-Taslak { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
-    .status-Gönderildi { background: var(--blue-soft); color: var(--blue); border-color: #bfdbfe; }
-    .status-Onaylandı { background: var(--green-soft); color: var(--green-dark); border-color: #bbf7d0; }
-    .status-Reddedildi { background: var(--red-soft); color: var(--red); border-color: #fecaca; }
-
-    .history-table { width: 100%; border-collapse: collapse; min-width: 720px; }
-    .history-table th { text-align: left; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); padding: 10px 12px; border-bottom: 1px solid var(--border); background: var(--surface-2); }
-    .history-table td { padding: 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
-
-    .plans-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; max-width: 920px; margin: 0 auto; }
-    .plan-card { background: var(--surface); border: 2px solid var(--border); border-radius: 18px; padding: 24px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; }
-    .plan-card.pro-card { border-color: var(--amber); box-shadow: 0 12px 30px rgba(217, 119, 6, 0.14); position: relative; }
-    .plan-price { font-size: 34px; font-weight: 900; color: var(--navy); margin: 10px 0 4px; }
-    .plan-price span { font-size: 14px; font-weight: 600; color: var(--text-muted); }
-    .plan-features { list-style: none; padding: 0; margin: 16px 0 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-    .plan-features li { display: flex; align-items: flex-start; gap: 8px; font-size: 13.5px; color: var(--navy-2); }
-    .pro-banner { max-width: 920px; margin: 0 auto 18px; background: var(--navy); color: #fff; border-radius: 16px; padding: 18px 22px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
-
-    .logo-upload-box { display: flex; align-items: center; gap: 16px; padding: 14px; border: 2px dashed var(--border-strong); border-radius: 12px; background: var(--surface-2); flex-wrap: wrap; }
-    .logo-preview-thumb { width: 84px; height: 84px; border-radius: 10px; background: #fff; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 11px; color: var(--text-muted); text-align: center; padding: 4px; }
-    .logo-preview-thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
-
-    .modal-backdrop { position: fixed; inset: 0; z-index: 90; background: rgba(15, 23, 42, 0.58); backdrop-filter: blur(2px); display: none; align-items: center; justify-content: center; padding: 16px; }
-    .modal-backdrop.open { display: flex; }
-    .modal { background: #fff; border-radius: 16px; width: min(560px, 100%); max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow-lg); padding: 20px; }
-    .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-    .modal-title { font-size: 17px; font-weight: 800; color: var(--navy); margin: 0; }
-    .wa-preview { background: #efeae2; border: 1px solid #d9d2c7; border-radius: 12px; padding: 14px; margin: 12px 0; }
-    .wa-bubble { background: #d9fdd3; border-radius: 10px; padding: 12px 14px; font-size: 13px; line-height: 1.5; white-space: pre-wrap; color: #111b21; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
-
-    .toast-container { position: fixed; top: 76px; right: 16px; z-index: 120; display: flex; flex-direction: column; gap: 8px; max-width: min(360px, calc(100vw - 32px)); }
-    .toast { background: var(--navy); color: #fff; border-radius: 12px; padding: 11px 14px; font-size: 13px; font-weight: 600; box-shadow: var(--shadow-lg); display: flex; align-items: center; gap: 9px; border-left: 4px solid var(--amber); animation: slideIn 0.2s ease; }
-    .toast.success { border-left-color: #22c55e; }
-    .toast.error { border-left-color: #ef4444; }
-    @keyframes slideIn { from { transform: translateX(20px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
-
-    .mobile-bottom-bar { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: var(--navy); color: #fff; padding: 10px 14px; box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.25); align-items: center; justify-content: space-between; gap: 10px; }
-
-    @media (max-width: 1080px) {
-      .workspace-grid { grid-template-columns: 1fr; }
-      .right-sticky { position: static; }
-    }
-    @media (max-width: 768px) {
-      .grid-3, .grid-4, .stats-grid, .plans-grid, .secret-grid, .qp-info-grid, .grid-2 { grid-template-columns: 1fr; }
-      .field.span-2 { grid-column: span 1; }
-      .topbar-right { display: none; }
-      .mobile-bottom-bar { display: flex; }
-      .quote-paper { padding: 16px; }
-      .qp-doc-box { text-align: left; }
-    }
+    @media (max-width: 1080px) { .workspace-grid { grid-template-columns: 1fr; } .right-sticky { position: static; } }
+    @media (max-width: 768px) { .grid-2, .grid-3, .grid-4, .secret-grid, .qp-info-grid, .action-bar { grid-template-columns: 1fr; } }
     @media print {
       @page { size: A4; margin: 12mm; }
       body { background: #fff !important; }
-      .topbar, .no-print, .left-column, .secret-panel, .action-bar, .action-bar-sub, .mobile-bottom-bar, .toast-container, .modal-backdrop, .auth-screen, .auth-loading, #tab-gecmis, #tab-profil, #tab-planlar { display: none !important; }
-      .container { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      .topbar, .no-print, .left-column, .secret-panel, .action-bar, .auth-screen, .auth-loading, #tab-gecmis, #tab-profil { display: none !important; }
+      .container { max-width: 100% !important; padding: 0 !important; }
       .workspace-grid { display: block !important; }
-      .right-sticky { position: static !important; }
-      .quote-paper { border: none !important; box-shadow: none !important; padding: 0 !important; width: 100% !important; }
-      .qp-table th, .qp-grand-total, .qp-bank-box, .qp-info-card, .qp-notes { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .quote-paper { border: none !important; box-shadow: none !important; padding: 0 !important; }
     }
   </style>
 </head>
@@ -390,25 +194,13 @@
   <div id="authScreen" class="auth-screen" style="display: none;">
     <div class="auth-card">
       <div class="auth-brand">
-        <div class="brand-mark">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="4" y="2" width="16" height="20" rx="2.5"></rect>
-            <line x1="8" y1="6" x2="16" y2="6"></line>
-            <line x1="8" y1="11" x2="10" y2="11"></line>
-            <line x1="14" y1="11" x2="16" y2="11"></line>
-            <line x1="8" y1="15" x2="10" y2="15"></line>
-            <line x1="14" y1="15" x2="16" y2="15"></line>
-            <line x1="8" y1="19" x2="16" y2="19"></line>
-          </svg>
-        </div>
+        <div class="brand-mark">AT</div>
         <div>
           <h1 class="auth-title">AtölyeTeklif</h1>
           <div class="auth-sub">Yetkili Kullanıcı Girişi</div>
         </div>
       </div>
-
       <div id="authError" class="auth-error"></div>
-
       <form id="loginForm">
         <div class="field" style="margin-bottom: 12px;">
           <label for="loginUsername">Kullanıcı Adı</label>
@@ -418,7 +210,7 @@
           <label for="loginPassword">Şifre</label>
           <input class="input" id="loginPassword" type="password" placeholder="••••••" autocomplete="current-password" required />
         </div>
-        <button type="submit" class="btn btn-primary" id="loginSubmitBtn" style="width: 100%; padding: 11px;">Giriş Yap</button>
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 11px;">Giriş Yap</button>
       </form>
     </div>
   </div>
@@ -426,52 +218,19 @@
   <div id="appShell" style="display: none;">
     <header class="topbar no-print">
       <div class="topbar-inner">
-        <div class="brand" id="brandHomeBtn" title="Ana Ekrana Dön">
-          <div class="brand-mark">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="4" y="2" width="16" height="20" rx="2.5"></rect>
-              <line x1="8" y1="6" x2="16" y2="6"></line>
-              <line x1="8" y1="11" x2="10" y2="11"></line>
-              <line x1="14" y1="11" x2="16" y2="11"></line>
-              <line x1="8" y1="15" x2="10" y2="15"></line>
-              <line x1="14" y1="15" x2="16" y2="15"></line>
-              <line x1="8" y1="19" x2="16" y2="19"></line>
-            </svg>
-          </div>
-          <div class="brand-text">
-            <div class="brand-title">
-              AtölyeTeklif
-              <span class="plan-pill" id="headerPlanPill">Ücretsiz</span>
-            </div>
+        <div class="brand" id="brandHomeBtn">
+          <div class="brand-mark">AT</div>
+          <div>
+            <div class="brand-title">AtölyeTeklif</div>
             <div class="brand-sub">Atölye Maliyet &amp; Teklif Aracı</div>
           </div>
         </div>
-
-        <nav class="nav-tabs" aria-label="Ana sekmeler">
-          <button class="nav-tab active" data-tab="hesapla">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><path d="M16 14v4M8 14h.01M12 14h.01M8 18h.01M12 18h.01"></path></svg>
-            Hesapla &amp; Teklif
-          </button>
-          <button class="nav-tab" data-tab="gecmis">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>
-            Kayıtlı Teklifler
-            <span class="nav-badge" id="historyCountBadge">0</span>
-          </button>
-          <button class="nav-tab" data-tab="profil">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"></path><path d="M5 21V7l8-4v18"></path><path d="M19 21V11l-6-4"></path><path d="M9 9h.01M9 13h.01M9 17h.01"></path></svg>
-            Atölye Profilim
-          </button>
-          <button class="nav-tab" data-tab="planlar">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-            Planlar (Pro)
-          </button>
+        <nav class="nav-tabs">
+          <button class="nav-tab active" data-tab="hesapla">Hesapla &amp; Teklif</button>
+          <button class="nav-tab" data-tab="gecmis">Kayıtlı Teklifler <span class="nav-badge" id="historyCountBadge">0</span></button>
+          <button class="nav-tab" data-tab="profil">Atölye Profilim</button>
         </nav>
-
-        <div class="topbar-right">
-          <button class="quota-chip" id="quotaChipBtn" title="Plan detaylarını gör">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.2"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3"></path></svg>
-            <span id="quotaChipText">Kalan: <strong>10/10</strong></span>
-          </button>
+        <div style="display:flex;align-items:center;gap:10px;">
           <span style="font-size:12px;color:#cbd5e1;font-weight:600;" id="activeUserLabel"></span>
           <button class="logout-btn" id="logoutBtn" type="button">Çıkış</button>
         </div>
@@ -479,113 +238,467 @@
     </header>
 
     <main class="container">
+      <!-- HESAPLA -->
       <section id="tab-hesapla" class="tab-view active">
         <div class="workspace-grid">
           <div class="left-column">
             <div class="card">
-              <div class="card-header" style="margin-bottom: 10px;">
-                <h2 class="card-title">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
-                  Sektör Seç
-                </h2>
-                <span class="card-sub">İlgili sektör hesaplama aracını açar</span>
-              </div>
+              <div class="card-header"><h2 class="card-title">Sektör Seç</h2></div>
               <div class="templates-wrap" id="templatesWrap"></div>
             </div>
 
             <div class="card">
               <div class="card-header">
-                <h2 class="card-title">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                  Müşteri ve Proje Bilgileri
-                </h2>
+                <h2 class="card-title">Müşteri ve Proje Bilgileri</h2>
                 <button class="btn btn-outline btn-sm" id="newQuoteTopBtn" type="button">Yeni Teklif / Sıfırla</button>
               </div>
               <div class="grid-3">
-                <div class="field">
-                  <label for="quoteNo">Teklif No</label>
-                  <input class="input input-sm" id="quoteNo" type="text" placeholder="TKL-2026-001" />
-                </div>
-                <div class="field">
-                  <label for="quoteDate">Tarih</label>
-                  <input class="input input-sm" id="quoteDate" type="date" />
-                </div>
-                <div class="field">
-                  <label for="validDays">Geçerlilik Süresi</label>
-                  <select class="input input-sm" id="validDays">
-                    <option value="7">7 Gün</option>
-                    <option value="15" selected>15 Gün</option>
-                    <option value="30">30 Gün</option>
-                  </select>
+                <div class="field"><label>Teklif No</label><input class="input" id="quoteNo" placeholder="TKL-2026-001" /></div>
+                <div class="field"><label>Tarih</label><input class="input" id="quoteDate" type="date" /></div>
+                <div class="field"><label>Geçerlilik</label>
+                  <select class="input" id="validDays"><option value="7">7 Gün</option><option value="15" selected>15 Gün</option><option value="30">30 Gün</option></select>
                 </div>
               </div>
               <div class="grid-2" style="margin-top: 12px;">
-                <div class="field">
-                  <label for="customerName">Müşteri Adı / Firma</label>
-                  <input class="input input-sm" id="customerName" type="text" placeholder="Müşteri adı" />
-                </div>
-                <div class="field">
-                  <label for="customerPhone">Müşteri Telefonu (WhatsApp)</label>
-                  <input class="input input-sm" id="customerPhone" type="tel" placeholder="05XX XXX XX XX" />
-                </div>
+                <div class="field"><label>Müşteri Adı / Firma</label><input class="input" id="customerName" placeholder="Müşteri adı" /></div>
+                <div class="field"><label>Müşteri Telefonu (WhatsApp)</label><input class="input" id="customerPhone" type="tel" placeholder="05XX XXX XX XX" /></div>
               </div>
-              <div class="field" style="margin-top: 12px;">
-                <label for="projectTitle">Proje Başlığı</label>
-                <input class="input input-sm" id="projectTitle" type="text" placeholder="Proje başlığını girin" />
-              </div>
+              <div class="field" style="margin-top: 12px;"><label>Proje Başlığı</label><input class="input" id="projectTitle" placeholder="Örn: Epoksi Ceviz Yemek Masası" /></div>
             </div>
 
             <div class="card">
               <div class="card-header">
                 <h2 class="card-title">Ölçü &amp; Adet</h2>
-                <div class="seg-group" role="group" aria-label="Ölçü birimi">
+                <div class="seg-group">
                   <button type="button" class="seg-btn active" data-unit="cm">cm</button>
                   <button type="button" class="seg-btn" data-unit="m">m</button>
                 </div>
               </div>
               <div class="grid-4">
-                <div class="field">
-                  <label for="dimWidth">En (<span class="unit-label">cm</span>)</label>
-                  <input class="input input-sm" id="dimWidth" type="number" min="0" step="0.1" value="0" />
-                </div>
-                <div class="field">
-                  <label for="dimLength">Boy (<span class="unit-label">cm</span>)</label>
-                  <input class="input input-sm" id="dimLength" type="number" min="0" step="0.1" value="0" />
-                </div>
-                <div class="field">
-                  <label for="dimHeight">Kalınlık / Yük. (<span class="unit-label">cm</span>)</label>
-                  <input class="input input-sm" id="dimHeight" type="number" min="0" step="0.1" value="" placeholder="Ops." />
-                </div>
-                <div class="field">
-                  <label for="dimQty">Adet</label>
-                  <input class="input input-sm" id="dimQty" type="number" min="1" step="1" value="1" />
-                </div>
+                <div class="field"><label>En (<span class="unit-label">cm</span>)</label><input class="input" id="dimWidth" type="number" min="0" step="0.1" value="0" /></div>
+                <div class="field"><label>Boy (<span class="unit-label">cm</span>)</label><input class="input" id="dimLength" type="number" min="0" step="0.1" value="0" /></div>
+                <div class="field"><label>Kalınlık (<span class="unit-label">cm</span>)</label><input class="input" id="dimHeight" type="number" min="0" step="0.1" value="0" /></div>
+                <div class="field"><label>Adet</label><input class="input" id="dimQty" type="number" min="1" step="1" value="1" /></div>
               </div>
-
               <div class="metrics-strip">
-                <div class="metric-badge"><span>Toplam Alan:</span><strong id="calcAreaBadge">0,00 m²</strong></div>
-                <div class="metric-badge"><span>Toplam Çevre:</span><strong id="calcPerimBadge">0,00 m</strong></div>
-                <div class="metric-badge" id="calcVolBadgeWrap" style="display: none;"><span>Hacim:</span><strong id="calcVolBadge">0,00 L (0,000 m³)</strong></div>
+                <div class="metric-badge">Toplam Alan: <strong id="calcAreaBadge">0,00 m²</strong></div>
+                <div class="metric-badge">Toplam Çevre: <strong id="calcPerimBadge">0,00 m</strong></div>
+                <div class="metric-badge">Hacim: <strong id="calcVolBadge">0,00 L</strong></div>
               </div>
-
               <div class="helper-box" id="epoxyHelper">
                 <div>
-                  <div class="helper-box-title">Epoksi Döküm Hesaplayıcı</div>
-                  <div style="font-size: 12px; color: #7c2d12; margin-top: 2px;">Tahmini reçine ihtiyacı: <strong id="epoxyLitersText">0,0 L</strong></div>
+                  <strong style="color:#9a3412;font-size:12px;">Epoksi Döküm Hesaplayıcı</strong>
+                  <div style="font-size:12px;color:#7c2d12;">Tahmini reçine: <strong id="epoxyLitersText">0,0 L</strong></div>
                 </div>
-                <div class="helper-box-controls">
-                  <label style="font-size: 12px; font-weight: 600; color: #9a3412; display: flex; align-items: center; gap: 6px;">
-                    Döküm %<span id="epoxyRatioVal">35</span>
-                    <input type="range" id="epoxyRatioSlider" min="5" max="100" value="35" style="width: 90px; accent-color: #ea580c;" />
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <label style="font-size:12px;color:#9a3412;font-weight:600;">Döküm %<span id="epoxyRatioVal">35</span>
+                    <input type="range" id="epoxyRatioSlider" min="5" max="100" value="35" style="width:90px;accent-color:#ea580c;" />
                   </label>
                   <button type="button" class="btn btn-primary btn-sm" id="applyEpoxyBtn">Reçineye Aktar</button>
                 </div>
               </div>
+            </div>
 
-              <div class="helper-box" id="paintHelper" style="display: none;">
-                <div>
-                  <div class="helper-box-title">Boya Kat Sayısı</div>
-                  <div style="font-size: 12px; color: #7c2d12; margin-top: 2px;">Toplam boyanacak yüzey: <strong id="paintAreaText">0,00 m²</strong></div>
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Malzeme ve İşçilik Kalemleri</h2>
+                <button type="button" class="btn btn-outline btn-sm" id="addItemBtn">+ Kalem Ekle</button>
+              </div>
+              <div class="items-table-wrap">
+                <table class="items-table">
+                  <thead><tr><th>Açıklama</th><th style="width:80px;">Miktar</th><th style="width:100px;">Birim Fiyat</th><th style="width:100px;text-align:right;">Tutar</th><th style="width:40px;"></th></tr></thead>
+                  <tbody id="itemsBody"></tbody>
+                </table>
+              </div>
+              <div class="grid-3" style="margin-top: 12px;">
+                <div class="field"><label>Genel Gider / Fire (%)</label><input class="input" id="overheadPct" type="number" value="10" min="0" /></div>
+                <div class="field"><label>Kâr Marjı (%)</label><input class="input" id="profitPct" type="number" value="30" min="0" /></div>
+                <div class="field"><label>KDV (%)</label>
+                  <select class="input" id="vatPct"><option value="0">KDV Hariç (0%)</option><option value="10">10%</option><option value="20" selected>20%</option></select>
                 </div>
-                <div class="helper-box-controls">
-                  <div class="seg-group" role="group" aria-label
+              </div>
+              <div class="field" style="margin-top: 12px;"><label>Teklif Notları</label><textarea class="input" id="quoteNotes" placeholder="Teslim süresi, ödeme şartları, garanti..."></textarea></div>
+            </div>
+          </div>
+
+          <div class="right-sticky">
+            <div class="secret-panel no-print">
+              <span class="secret-tag">Gizli Maliyet Analizi (Müşteri Görmez)</span>
+              <div class="secret-grid">
+                <div class="kpi-box"><div class="kpi-label">Ham Maliyet</div><div class="kpi-value" id="kpiCost">0 ₺</div></div>
+                <div class="kpi-box highlight"><div class="kpi-label">Net Kâr</div><div class="kpi-value" id="kpiProfit" style="color:#86efac;">0 ₺</div></div>
+                <div class="kpi-box"><div class="kpi-label">KDV Dahil Teklif</div><div class="kpi-value" id="kpiTotal">0 ₺</div></div>
+              </div>
+            </div>
+
+            <div class="action-bar no-print">
+              <button type="button" class="btn btn-primary" id="saveQuoteBtn">Buluta Kaydet</button>
+              <button type="button" class="btn btn-whatsapp" id="waBtn">WhatsApp Gönder</button>
+              <button type="button" class="btn btn-navy" id="printBtn">PDF / Yazdır</button>
+            </div>
+
+            <div class="quote-paper">
+              <div class="qp-header">
+                <div>
+                  <h2 style="margin:0;font-size:18px;color:var(--navy);" id="pCompany">AtölyeTeklif</h2>
+                  <div style="font-size:12px;color:var(--text-muted);" id="pCompanyMeta"></div>
+                </div>
+                <div style="text-align:right;">
+                  <div class="qp-doc-title">TEKLİF</div>
+                  <div style="font-size:12px;">No: <strong id="pNo">-</strong><br>Tarih: <span id="pDate">-</span><br>Geçerlilik: <span id="pValid">15 Gün</span></div>
+                </div>
+              </div>
+              <div class="qp-info-grid">
+                <div class="qp-info-card">
+                  <div class="qp-info-label">Müşteri</div>
+                  <div style="font-weight:700;" id="pCustomer">-</div>
+                  <div style="font-size:12px;color:var(--text-muted);" id="pCustomerPhone"></div>
+                </div>
+                <div class="qp-info-card">
+                  <div class="qp-info-label">Proje</div>
+                  <div style="font-weight:700;" id="pProject">-</div>
+                </div>
+              </div>
+              <table class="qp-table">
+                <thead><tr><th>Açıklama</th><th style="text-align:right;">Miktar</th><th style="text-align:right;">Birim</th><th style="text-align:right;">Tutar</th></tr></thead>
+                <tbody id="pItems"></tbody>
+              </table>
+              <div class="qp-totals">
+                <div class="qp-total-row"><span>Ara Toplam</span><strong id="pSub">0 ₺</strong></div>
+                <div class="qp-total-row"><span id="pVatLabel">KDV (%20)</span><strong id="pVat">0 ₺</strong></div>
+                <div class="qp-grand-total"><span>Genel Toplam</span><span id="pGrand">0 ₺</span></div>
+              </div>
+              <div class="qp-box" id="pNotesBox" style="background:var(--surface-2);border:1px solid var(--border);display:none;"></div>
+              <div class="qp-box" id="pBankBox" style="background:var(--blue-soft);border:1px solid #bfdbfe;color:#1e3a8a;display:none;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GEÇMİŞ -->
+      <section id="tab-gecmis" class="tab-view">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Kayıtlı Tekliflerim</h2>
+            <button type="button" class="btn btn-outline btn-sm" id="newQuoteHistoryBtn">+ Yeni Teklif</button>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="history-table">
+              <thead><tr><th>Teklif No</th><th>Müşteri</th><th>Proje</th><th>Tarih</th><th>Tutar</th><th>İşlem</th></tr></thead>
+              <tbody id="historyBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROFİL -->
+      <section id="tab-profil" class="tab-view">
+        <div class="card" style="max-width:680px;">
+          <div class="card-header"><h2 class="card-title">Atölye Profil Bilgilerim</h2></div>
+          <div class="grid-2">
+            <div class="field"><label>Atölye / Firma Adı</label><input class="input" id="profName" placeholder="Örn: HolyWood Atölye" /></div>
+            <div class="field"><label>Telefon</label><input class="input" id="profPhone" placeholder="05XX XXX XX XX" /></div>
+
+          </div>
+          <div class="field" style="margin-top: 12px;"><label>Adres / Şehir</label><input class="input" id="profAddress" placeholder="Kayseri" /></div>
+          <div class="field" style="margin-top: 12px;"><label>IBAN / Banka Bilgisi</label><input class="input" id="profIban" placeholder="TR00 0000 0000 0000 0000 0000 00" /></div>
+          <button type="button" class="btn btn-primary" id="saveProfileBtn" style="margin-top: 16px;">Profili Kaydet</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getDatabase, ref, get, set, push, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyD9UszeNakJmY1VAx_1Xi4GDrdsAFoLTpk",
+      authDomain: "atolyeteklif.firebaseapp.com",
+      databaseURL: "https://atolyeteklif-default-rtdb.firebaseio.com",
+      projectId: "atolyeteklif",
+      storageBucket: "atolyeteklif.firebasestorage.app",
+      messagingSenderId: "690277544670",
+      appId: "1:690277544670:web:bae8f1572387356f0b484f",
+      measurementId: "G-NM9M3VPET6"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+
+    const TEMPLATES = [
+      { id: "epoksi", name: "Epoksi Masa", items: [{ desc: "Ceviz Ağacı Tabla", qty: 1, price: 3500 }, { desc: "Epoksi Reçine (L/kg)", qty: 4, price: 450 }, { desc: "İşçilik & Zımpara", qty: 1, price: 2000 }] },
+      { id: "mobilya", name: "Marangoz / Mobilya", items: [{ desc: "MDF / Masif Panel", qty: 1, price: 2200 }, { desc: "Aksesuar & Menteşe", qty: 1, price: 400 }, { desc: "İşçilik & Montaj", qty: 1, price: 1500 }] },
+      { id: "demir", name: "Demir / Ferforje", items: [{ desc: "Profil Demir", qty: 1, price: 1800 }, { desc: "Kaynak & Boya", qty: 1, price: 1200 }] },
+      { id: "bos", name: "Boş Şablon", items: [{ desc: "Malzeme / İşçilik", qty: 1, price: 0 }] }
+    ];
+
+    let currentUser = null;
+    let dimUnit = "cm";
+    let items = JSON.parse(JSON.stringify(TEMPLATES[0].items));
+    let profile = { name: "", phone: "", address: "", iban: "" };
+    let quotes = {};
+
+    const $ = id => document.getElementById(id);
+    const fmt = n => new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n || 0) + " ₺";
+
+    // Güvenlik zaman aşımı: bağlantı gecikirse yükleniyor ekranında kalmasın
+    const loadingGuard = setTimeout(() => {
+      if ($("authLoading").style.display !== "none") {
+        $("authLoading").style.display = "none";
+        $("authScreen").style.display = "flex";
+      }
+    }, 4000);
+
+    function renderTemplates() {
+      $("templatesWrap").innerHTML = TEMPLATES.map((t, i) =>
+        `<button type="button" class="tpl-btn ${i===0?'active':''}" data-tpl="${t.id}">${t.name}</button>`
+      ).join("");
+      $("templatesWrap").querySelectorAll(".tpl-btn").forEach(btn => {
+        btn.onclick = () => {
+          $("templatesWrap").querySelectorAll(".tpl-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const tpl = TEMPLATES.find(x => x.id === btn.dataset.tpl);
+          items = JSON.parse(JSON.stringify(tpl.items));
+          $("epoxyHelper").style.display = btn.dataset.tpl === "epoksi" ? "flex" : "none";
+          renderItems(); recalc();
+        };
+      });
+    }
+
+    function renderItems() {
+      $("itemsBody").innerHTML = items.map((it, idx) => `
+        <tr>
+          <td><input class="input" data-idx="${idx}" data-k="desc" value="${it.desc}" /></td>
+          <td><input class="input" type="number" min="0" step="0.1" data-idx="${idx}" data-k="qty" value="${it.qty}" /></td>
+          <td><input class="input" type="number" min="0" step="1" data-idx="${idx}" data-k="price" value="${it.price}" /></td>
+          <td style="font-weight:700;text-align:right;white-space:nowrap;">${fmt(it.qty * it.price)}</td>
+          <td><button type="button" class="btn btn-danger-soft btn-sm" data-del="${idx}">X</button></td>
+        </tr>
+      `).join("");
+      $("itemsBody").querySelectorAll("input").forEach(inp => {
+        inp.oninput = () => {
+          const idx = +inp.dataset.idx, k = inp.dataset.k;
+          items[idx][k] = k === "desc" ? inp.value : (parseFloat(inp.value) || 0);
+          recalc();
+        };
+      });
+      $("itemsBody").querySelectorAll("[data-del]").forEach(btn => {
+        btn.onclick = () => { items.splice(+btn.dataset.del, 1); renderItems(); recalc(); };
+      });
+    }
+
+    function recalc() {
+      const mul = dimUnit === "m" ? 100 : 1;
+      const w = (parseFloat($("dimWidth").value) || 0) * mul;
+      const l = (parseFloat($("dimLength").value) || 0) * mul;
+      const h = (parseFloat($("dimHeight").value) || 0) * mul;
+      const q = parseFloat($("dimQty").value) || 1;
+      const volL = ((w * l * h) / 1000) * q;
+      const ratioPct = parseFloat($("epoxyRatioSlider").value) || 35;
+      const resinL = volL * (ratioPct / 100);
+
+      $("calcAreaBadge").textContent = (((w * l) / 10000) * q).toFixed(2).replace(".", ",") + " m²";
+      $("calcPerimBadge").textContent = (((2 * (w + l)) / 100) * q).toFixed(2).replace(".", ",") + " m";
+      $("calcVolBadge").textContent = volL.toFixed(2).replace(".", ",") + " L";
+      $("epoxyRatioVal").textContent = ratioPct;
+      $("epoxyLitersText").textContent = resinL.toFixed(1).replace(".", ",") + " L";
+
+      const raw = items.reduce((s, it) => s + (it.qty * it.price), 0);
+      const overheadPct = parseFloat($("overheadPct").value) || 0;
+      const profitPct = parseFloat($("profitPct").value) || 0;
+      const vatPct = parseFloat($("vatPct").value) || 0;
+
+      const withOverhead = raw * (1 + overheadPct / 100);
+      const subTotal = withOverhead * (1 + profitPct / 100);
+      const netProfit = subTotal - withOverhead;
+      const vatAmt = subTotal * (vatPct / 100);
+      const grand = subTotal + vatAmt;
+
+      $("kpiCost").textContent = fmt(withOverhead);
+      $("kpiProfit").textContent = fmt(netProfit);
+      $("kpiTotal").textContent = fmt(grand);
+
+      $("pCompany").textContent = profile.name || "AtölyeTeklif";
+      $("pCompanyMeta").textContent = [profile.phone, profile.address].filter(Boolean).join(" • ");
+      $("pNo").textContent = $("quoteNo").value || "-";
+      $("pDate").textContent = $("quoteDate").value || "-";
+      $("pValid").textContent = $("validDays").value + " Gün";
+      $("pCustomer").textContent = $("customerName").value || "-";
+      $("pCustomerPhone").textContent = $("customerPhone").value || "";
+      $("pProject").textContent = $("projectTitle").value || "-";
+      $("pSub").textContent = fmt(subTotal);
+      $("pVatLabel").textContent = `KDV (%${vatPct})`;
+      $("pVat").textContent = fmt(vatAmt);
+      $("pGrand").textContent = fmt(grand);
+
+      const notes = $("quoteNotes").value.trim();
+      $("pNotesBox").style.display = notes ? "block" : "none";
+      $("pNotesBox").textContent = "Not: " + notes;
+      $("pBankBox").style.display = profile.iban ? "block" : "none";
+      $("pBankBox").textContent = "IBAN: " + profile.iban;
+
+      const ratio = raw > 0 ? subTotal / raw : 1;
+      $("pItems").innerHTML = items.map(it => {
+        const u = it.price * ratio;
+        return `<tr><td>${it.desc}</td><td style="text-align:right;">${it.qty}</td><td style="text-align:right;">${fmt(u)}</td><td style="text-align:right;">${fmt(u * it.qty)}</td></tr>`;
+      }).join("");
+      return { grand };
+    }
+
+    function renderHistory() {
+      const entries = Object.entries(quotes || {}).reverse();
+      $("historyCountBadge").textContent = entries.length;
+      if (!entries.length) {
+        $("historyBody").innerHTML = `<tr><td colspan="6" style="color:var(--text-muted);">Henüz kayıtlı teklif yok.</td></tr>`;
+        return;
+      }
+      $("historyBody").innerHTML = entries.map(([id, q]) => `
+        <tr>
+          <td><strong>${q.no || "-"}</strong></td>
+          <td>${q.customer || "-"}</td>
+          <td>${q.project || "-"}</td>
+          <td>${q.date || "-"}</td>
+          <td><strong>${fmt(q.grand)}</strong></td>
+          <td>
+            <button class="btn btn-outline btn-sm" data-load="${id}">Aç</button>
+            <button class="btn btn-danger-soft btn-sm" data-rm="${id}">Sil</button>
+          </td>
+        </tr>
+      `).join("");
+      $("historyBody").querySelectorAll("[data-load]").forEach(b => {
+        b.onclick = () => {
+          const q = quotes[b.dataset.load];
+          $("quoteNo").value = q.no || ""; $("quoteDate").value = q.date || "";
+          $("customerName").value = q.customer || ""; $("customerPhone").value = q.phone || "";
+          $("projectTitle").value = q.project || "";
+          $("overheadPct").value = q.overheadPct ?? 10; $("profitPct").value = q.profitPct ?? 30;
+          $("vatPct").value = q.vatPct ?? 20; $("quoteNotes").value = q.notes || "";
+          items = q.items || []; renderItems(); recalc(); switchTab("hesapla");
+        };
+      });
+      $("historyBody").querySelectorAll("[data-rm]").forEach(b => {
+        b.onclick = async () => {
+          if (!confirm("Teklif silinsin mi?")) return;
+          await remove(ref(db, `users/${currentUser.uid}/quotes/${b.dataset.rm}`));
+          delete quotes[b.dataset.rm]; renderHistory();
+        };
+      });
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      document.querySelectorAll(".tab-view").forEach(v => v.classList.toggle("active", v.id === `tab-${tab}`));
+    }
+
+    async function loadUserData() {
+      try {
+        const snap = await get(ref(db, `users/${currentUser.uid}`));
+        const data = snap.val() || {};
+        if (data.profile) {
+          profile = data.profile;
+          $("profName").value = profile.name || ""; $("profPhone").value = profile.phone || "";
+          $("profAddress").value = profile.address || ""; $("profIban").value = profile.iban || "";
+        }
+        quotes = data.quotes || {};
+      } catch (e) { console.warn("Veri okuma hatası:", e); }
+      renderHistory(); recalc();
+    }
+
+    // Events
+    document.querySelectorAll(".nav-tab").forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+    $("brandHomeBtn").onclick = () => switchTab("hesapla");
+    document.querySelectorAll(".seg-btn[data-unit]").forEach(b => {
+      b.onclick = () => {
+        dimUnit = b.dataset.unit;
+        document.querySelectorAll(".seg-btn[data-unit]").forEach(x => x.classList.toggle("active", x === b));
+        document.querySelectorAll(".unit-label").forEach(l => l.textContent = dimUnit);
+        recalc();
+      };
+    });
+    $("epoxyRatioSlider").oninput = recalc;
+    $("applyEpoxyBtn").onclick = () => {
+      const mul = dimUnit === "m" ? 100 : 1;
+      const w = (parseFloat($("dimWidth").value) || 0) * mul;
+      const l = (parseFloat($("dimLength").value) || 0) * mul;
+      const h = (parseFloat($("dimHeight").value) || 0) * mul;
+      const q = parseFloat($("dimQty").value) || 1;
+      const resinL = +((((w * l * h) / 1000) * q) * ((parseFloat($("epoxyRatioSlider").value) || 35) / 100)).toFixed(1);
+      const rItem = items.find(i => /reçine|epoksi/i.test(i.desc));
+      if (rItem) rItem.qty = resinL; else items.push({ desc: "Epoksi Reçine (L)", qty: resinL, price: 450 });
+      renderItems(); recalc();
+    };
+    $("addItemBtn").onclick = () => { items.push({ desc: "Yeni Kalem", qty: 1, price: 0 }); renderItems(); recalc(); };
+    const resetQuote = () => {
+      $("quoteNo").value = "TKL-" + new Date().getFullYear() + "-" + String(Object.keys(quotes).length + 1).padStart(3, "0");
+      $("customerName").value = ""; $("customerPhone").value = ""; $("projectTitle").value = ""; $("quoteNotes").value = "";
+      recalc(); switchTab("hesapla");
+    };
+    $("newQuoteTopBtn").onclick = resetQuote;
+    $("newQuoteHistoryBtn").onclick = resetQuote;
+    ["quoteNo","quoteDate","validDays","customerName","customerPhone","projectTitle","dimWidth","dimLength","dimHeight","dimQty","overheadPct","profitPct","vatPct","quoteNotes"].forEach(id => {
+      $(id).addEventListener("input", recalc);
+    });
+    $("printBtn").onclick = () => window.print();
+    $("waBtn").onclick = () => {
+      const { grand } = recalc();
+      const phone = ($("customerPhone").value || "").replace(/\D/g, "");
+      const txt = `Merhaba ${$("customerName").value || ""}, "${$("projectTitle").value || "proje"}" için hazırladığımız teklif tutarı: ${fmt(grand)}. ${$("quoteNotes").value || ""}`.trim();
+      window.open(`https://wa.me/${phone.startsWith("0") ? "90" + phone.slice(1) : phone}?text=${encodeURIComponent(txt)}`, "_blank");
+    };
+    $("saveQuoteBtn").onclick = async () => {
+      if (!currentUser) return;
+      const { grand } = recalc();
+      const payload = {
+        no: $("quoteNo").value, date: $("quoteDate").value, customer: $("customerName").value,
+        phone: $("customerPhone").value, project: $("projectTitle").value,
+        overheadPct: +$("overheadPct").value, profitPct: +$("profitPct").value, vatPct: +$("vatPct").value,
+        notes: $("quoteNotes").value, items, grand
+      };
+      const newRef = push(ref(db, `users/${currentUser.uid}/quotes`));
+      await set(newRef, payload);
+      quotes[newRef.key] = payload; renderHistory(); alert("Teklif buluta kaydedildi!");
+    };
+    $("saveProfileBtn").onclick = async () => {
+      if (!currentUser) return;
+      profile = { name: $("profName").value, phone: $("profPhone").value, address: $("profAddress").value, iban: $("profIban").value };
+      await set(ref(db, `users/${currentUser.uid}/profile`), profile);
+      recalc(); alert("Profil kaydedildi!");
+    };
+
+    // Auth
+    $("loginForm").onsubmit = async (e) => {
+      e.preventDefault();
+      $("authError").style.display = "none";
+      const u = $("loginUsername").value.trim();
+      const email = u.includes("@") ? u : `${u}@atolyeteklif.local`;
+      try {
+        await signInWithEmailAndPassword(auth, email, $("loginPassword").value);
+      } catch (err) {
+        $("authError").textContent = "Kullanıcı adı veya şifre hatalı.";
+        $("authError").style.display = "block";
+      }
+    };
+    $("logoutBtn").onclick = () => signOut(auth);
+
+    onAuthStateChanged(auth, async (user) => {
+      clearTimeout(loadingGuard);
+      $("authLoading").style.display = "none";
+      if (user) {
+        currentUser = user;
+        $("activeUserLabel").textContent = (user.email || "").replace("@atolyeteklif.local", "");
+        $("authScreen").style.display = "none";
+        $("appShell").style.display = "block";
+        $("quoteDate").value = new Date().toISOString().slice(0, 10);
+        renderTemplates(); renderItems(); await loadUserData();
+      } else {
+        currentUser = null;
+        $("authScreen").style.display = "flex";
+        $("appShell").style.display = "none";
+      }
+    });
+  </script>
+</body>
+</html>
