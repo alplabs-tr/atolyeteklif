@@ -6,184 +6,1473 @@
   <title>AtölyeTeklif — Hızlı Maliyet &amp; Teklif Hesaplama</title>
   <style>
     :root {
-      --navy: #0f172a; --navy-2: #1e293b; --navy-3: #334155;
-      --bg: #f1f5f9; --surface: #ffffff; --surface-2: #f8fafc;
-      --border: #e2e8f0; --border-strong: #cbd5e1;
-      --text: #0f172a; --text-muted: #64748b;
-      --amber: #d97706; --amber-2: #ea580c; --amber-soft: #fff7ed; --amber-border: #fed7aa;
-      --green: #16a34a; --green-dark: #15803d; --green-soft: #f0fdf4;
-      --blue: #2563eb; --blue-soft: #eff6ff;
-      --red: #dc2626; --red-soft: #fef2f2;
-      --radius: 14px; --radius-sm: 10px;
+      --navy: #0f172a;
+      --navy-2: #1e293b;
+      --navy-3: #334155;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --amber: #d97706;
+      --amber-2: #ea580c;
+      --amber-soft: #fff7ed;
+      --amber-border: #fed7aa;
+      --green: #16a34a;
+      --green-dark: #15803d;
+      --green-soft: #f0fdf4;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --purple: #7c3aed;
+      --radius: 14px;
+      --radius-sm: 10px;
       --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
       --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.14);
     }
-    *, *::before, *::after { box-sizing: border-box; }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
     html, body {
-      margin: 0; padding: 0; background: var(--bg); color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      font-size: 14px; line-height: 1.45;
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
     }
-    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
 
-    /* Auth */
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    /* Auth Ekranı */
     .auth-loading {
-      position: fixed; inset: 0; z-index: 210; background: var(--navy); color: #fff;
-      display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px;
-    }
-    .auth-screen {
-      position: fixed; inset: 0; z-index: 200;
-      background: radial-gradient(circle at top right, #1e293b 0%, #0f172a 60%, #020617 100%);
-      display: flex; align-items: center; justify-content: center; padding: 20px;
-    }
-    .auth-card {
-      background: #fff; width: min(400px, 100%); border-radius: 18px;
-      padding: 32px 26px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-    }
-    .auth-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
-    .brand-mark {
-      width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
-      background: linear-gradient(135deg, var(--amber), var(--amber-2));
-      display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 900; font-size: 17px;
-    }
-    .auth-title { font-size: 20px; font-weight: 800; color: var(--navy); margin: 0; }
-    .auth-sub { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
-    .auth-error {
-      background: var(--red-soft); border: 1px solid #fecaca; color: var(--red);
-      font-size: 12.5px; font-weight: 600; padding: 9px 12px; border-radius: 10px;
-      margin-bottom: 14px; display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 210;
+      background: var(--navy);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 15px;
     }
 
-    /* Topbar */
+    .auth-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: radial-gradient(circle at top right, #1e293b 0%, #0f172a 60%, #020617 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .auth-card {
+      background: #fff;
+      width: min(400px, 100%);
+      border-radius: 18px;
+      padding: 32px 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .auth-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .auth-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 0;
+    }
+
+    .auth-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .auth-error {
+      background: var(--red-soft);
+      border: 1px solid #fecaca;
+      color: var(--red);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 9px 12px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .logout-btn {
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(239, 68, 68, 0.18);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .logout-btn:hover {
+      background: rgba(239, 68, 68, 0.3);
+      color: #fff;
+    }
+
     .topbar {
-      position: sticky; top: 0; z-index: 40; background: var(--navy); color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--navy);
+      color: #fff;
       box-shadow: 0 4px 18px rgba(15, 23, 42, 0.22);
     }
+
     .topbar-inner {
-      max-width: 1420px; margin: 0 auto; padding: 10px 16px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-    .brand-title { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
-    .brand-sub { font-size: 11px; color: #94a3b8; }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--amber), var(--amber-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    .plan-pill {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.2);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+    }
+
+    .plan-pill.pro {
+      background: linear-gradient(135deg, var(--amber), var(--amber-2));
+      color: #fff;
+      border-color: transparent;
+    }
+
     .nav-tabs {
-      display: flex; align-items: center; gap: 4px;
-      background: rgba(255, 255, 255, 0.06); padding: 4px; border-radius: 12px; overflow-x: auto;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 4px;
+      border-radius: 12px;
+      overflow-x: auto;
+      max-width: 100%;
     }
+
     .nav-tab {
-      border: 0; background: transparent; color: #cbd5e1; padding: 8px 13px; border-radius: 9px;
-      font-weight: 600; font-size: 13px; display: inline-flex; align-items: center; gap: 7px; cursor: pointer; white-space: nowrap;
-    }
-    .nav-tab:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
-    .nav-tab.active { background: #fff; color: var(--navy); }
-    .nav-badge { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: var(--amber); color: #fff; }
-    .logout-btn {
-      font-size: 12px; font-weight: 700; background: rgba(239, 68, 68, 0.18);
-      border: 1px solid rgba(239, 68, 68, 0.35); color: #fca5a5; padding: 6px 11px; border-radius: 999px; cursor: pointer;
+      border: 0;
+      background: transparent;
+      color: #cbd5e1;
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
     }
 
-    /* Main */
-    .container { max-width: 1420px; margin: 0 auto; padding: 18px 16px 80px; }
-    .tab-view { display: none; }
-    .tab-view.active { display: block; }
-    .workspace-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 18px; align-items: start; }
-    .right-sticky { position: sticky; top: 76px; }
+    .nav-tab:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-tab.active {
+      background: #fff;
+      color: var(--navy);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    }
+
+    .nav-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--amber);
+      color: #fff;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .quota-chip {
+      font-size: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      padding: 6px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .quota-chip strong {
+      color: #fbbf24;
+    }
+
+    .container {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 18px 16px 96px;
+    }
+
+    .tab-view {
+      display: none;
+    }
+
+    .tab-view.active {
+      display: block;
+    }
+
     .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 18px; box-shadow: var(--shadow-sm); margin-bottom: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
     }
-    .card-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
-    .card-title { font-size: 15px; font-weight: 700; color: var(--navy); margin: 0; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-    .field { display: flex; flex-direction: column; gap: 5px; }
-    .field label { font-size: 12px; font-weight: 600; color: var(--navy-3); }
-    .input, select, textarea {
-      width: 100%; border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
-      background: #fff; padding: 8px 10px; outline: none;
-    }
-    .input:focus, select:focus, textarea:focus { border-color: var(--amber); box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.14); }
-    textarea { resize: vertical; min-height: 70px; }
 
-    /* Templates & Helpers */
-    .templates-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+    .card + .card {
+      margin-top: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+    }
+
+    .card-title svg {
+      color: var(--amber);
+      flex-shrink: 0;
+    }
+
+    .card-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .right-sticky {
+      position: sticky;
+      top: 76px;
+    }
+
+    .templates-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
     .tpl-btn {
-      border: 1px solid var(--border); background: var(--surface-2); color: var(--navy-2);
-      padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--navy-2);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: all 0.16s ease;
     }
-    .tpl-btn.active { background: var(--navy); border-color: var(--navy); color: #fff; }
-    .seg-group { display: inline-flex; background: var(--bg); border: 1px solid var(--border); border-radius: 9px; padding: 2px; gap: 2px; }
-    .seg-btn { border: 0; background: transparent; padding: 5px 10px; border-radius: 7px; font-size: 12px; font-weight: 600; color: var(--text-muted); cursor: pointer; }
-    .seg-btn.active { background: var(--navy); color: #fff; }
-    .metrics-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border); }
-    .metric-badge { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 6px 12px; font-size: 12px; }
+
+    .tpl-btn:hover {
+      border-color: var(--amber-border);
+      background: var(--amber-soft);
+      color: var(--amber-2);
+    }
+
+    .tpl-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.2);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field.span-2 {
+      grid-column: span 2;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--navy-3);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: #fff;
+      padding: 9px 11px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input:focus, select:focus, textarea:focus {
+      border-color: var(--amber);
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    .input-sm {
+      padding: 7px 9px;
+      font-size: 13px;
+    }
+
+    .metrics-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .metric-badge {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .metric-badge span {
+      color: var(--text-muted);
+    }
+
+    .metric-badge strong {
+      color: var(--navy);
+      font-size: 13px;
+    }
+
     .helper-box {
-      margin-top: 12px; background: var(--amber-soft); border: 1px solid var(--amber-border);
-      border-radius: 12px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      margin-top: 12px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    /* Buttons */
+    .helper-box-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #9a3412;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .helper-box-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .items-table-wrap {
+      overflow-x: auto;
+      margin: 0 -4px;
+      padding: 0 4px;
+    }
+
+    .items-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 8px;
+      min-width: 580px;
+    }
+
+    .items-table th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      padding: 0 6px 4px;
+    }
+
+    .items-table td {
+      background: var(--surface-2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 6px;
+      vertical-align: middle;
+    }
+
+    .items-table td:first-child {
+      border-left: 1px solid var(--border);
+      border-top-left-radius: 10px;
+      border-bottom-left-radius: 10px;
+    }
+
+    .items-table td:last-child {
+      border-right: 1px solid var(--border);
+      border-top-right-radius: 10px;
+      border-bottom-right-radius: 10px;
+    }
+
+    .line-total {
+      font-weight: 700;
+      color: var(--navy);
+      white-space: nowrap;
+      text-align: right;
+      padding-right: 8px;
+    }
+
+    .auto-hint {
+      font-size: 10px;
+      color: var(--amber-2);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .slider-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--amber);
+      cursor: pointer;
+    }
+
+    .slider-row .input {
+      width: 78px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .q-pill {
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--navy-2);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .q-pill:hover {
+      border-color: var(--amber);
+      color: var(--amber-2);
+      background: var(--amber-soft);
+    }
+
+    .q-pill.active {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #fff;
+    }
+
     .btn {
-      border: 1px solid transparent; border-radius: 10px; padding: 9px 14px; font-size: 13px; font-weight: 700;
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; white-space: nowrap;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
     }
-    .btn-primary { background: linear-gradient(135deg, var(--amber), var(--amber-2)); color: #fff; }
-    .btn-navy { background: var(--navy); color: #fff; }
-    .btn-whatsapp { background: var(--green); color: #fff; }
-    .btn-outline { background: #fff; border-color: var(--border-strong); color: var(--navy-2); }
-    .btn-danger-soft { background: var(--red-soft); color: var(--red); border-color: #fecaca; }
-    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
 
-    /* Items Table */
-    .items-table-wrap { overflow-x: auto; }
-    .items-table { width: 100%; border-collapse: separate; border-spacing: 0 6px; min-width: 520px; }
-    .items-table th { text-align: left; font-size: 11px; color: var(--text-muted); padding: 0 6px 4px; text-transform: uppercase; }
-    .items-table td { background: var(--surface-2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 6px; }
-    .items-table td:first-child { border-left: 1px solid var(--border); border-radius: 8px 0 0 8px; }
-    .items-table td:last-child { border-right: 1px solid var(--border); border-radius: 0 8px 8px 0; }
+    .btn:active {
+      transform: translateY(1px);
+    }
 
-    /* Secret panel & Paper */
-    .secret-panel { background: var(--navy); color: #fff; border-radius: var(--radius); padding: 16px; margin-bottom: 14px; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--amber), var(--amber-2));
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(234, 88, 12, 0.25);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.05);
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .btn-navy:hover {
+      background: var(--navy-2);
+    }
+
+    .btn-whatsapp {
+      background: var(--green);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(22, 163, 74, 0.25);
+    }
+
+    .btn-whatsapp:hover {
+      background: var(--green-dark);
+    }
+
+    .btn-outline {
+      background: #fff;
+      border-color: var(--border-strong);
+      color: var(--navy-2);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-2);
+      border-color: var(--navy-3);
+    }
+
+    .btn-danger-soft {
+      background: var(--red-soft);
+      color: var(--red);
+      border-color: #fecaca;
+    }
+
+    .btn-danger-soft:hover {
+      background: #fee2e2;
+    }
+
+    .btn-icon {
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border-radius: 8px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-icon:hover {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .secret-panel {
+      background: var(--navy);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .secret-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
     .secret-tag {
-      display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase;
-      color: #fbbf24; background: rgba(217, 119, 6, 0.2); padding: 3px 9px; border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #fbbf24;
+      background: rgba(217, 119, 6, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      padding: 3px 9px;
+      border-radius: 999px;
     }
-    .secret-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
-    .kpi-box { background: rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 10px; }
-    .kpi-box.highlight { background: rgba(22, 163, 74, 0.22); }
-    .kpi-label { font-size: 11px; color: #cbd5e1; }
-    .kpi-value { font-size: 16px; font-weight: 800; margin-top: 2px; }
 
-    .action-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
-    .quote-paper { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 24px; box-shadow: var(--shadow); }
-    .qp-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding-bottom: 14px; border-bottom: 2px solid var(--navy); flex-wrap: wrap; }
-    .qp-doc-title { font-size: 19px; font-weight: 900; color: var(--amber-2); margin: 0; }
-    .qp-info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 14px 0; }
-    .qp-info-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
-    .qp-info-label { font-size: 10px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; }
-    .qp-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
-    .qp-table th { background: var(--navy); color: #fff; text-align: left; padding: 8px; font-size: 11px; text-transform: uppercase; }
-    .qp-table td { padding: 8px; border-bottom: 1px solid var(--border); }
-    .qp-totals { margin-left: auto; width: min(280px, 100%); margin-top: 8px; }
-    .qp-total-row { display: flex; justify-content: space-between; padding: 4px 2px; font-size: 13px; }
-    .qp-grand-total { display: flex; justify-content: space-between; background: var(--navy); color: #fff; padding: 10px 12px; border-radius: 10px; font-weight: 800; font-size: 15px; margin-top: 6px; }
-    .qp-box { margin-top: 12px; padding: 10px 12px; border-radius: 10px; font-size: 12px; }
+    .secret-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
 
-    /* History */
-    .history-table { width: 100%; border-collapse: collapse; min-width: 680px; }
-    .history-table th { text-align: left; font-size: 11.5px; color: var(--text-muted); padding: 10px; background: var(--surface-2); border-bottom: 1px solid var(--border); }
-    .history-table td { padding: 10px; border-bottom: 1px solid var(--border); }
+    .kpi-box {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 11px 12px;
+    }
 
-    @media (max-width: 1080px) { .workspace-grid { grid-template-columns: 1fr; } .right-sticky { position: static; } }
-    @media (max-width: 768px) { .grid-2, .grid-3, .grid-4, .secret-grid, .qp-info-grid, .action-bar { grid-template-columns: 1fr; } }
+    .kpi-box.highlight {
+      background: rgba(22, 163, 74, 0.18);
+      border-color: rgba(74, 222, 128, 0.35);
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      color: #cbd5e1;
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+
+    .kpi-sub {
+      font-size: 11px;
+      color: #86efac;
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    .dist-bar {
+      margin-top: 12px;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .dist-seg {
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    .dist-legend {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 11px;
+      color: #cbd5e1;
+    }
+
+    .dist-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .action-bar {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .action-bar-sub {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding: 8px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .switch-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--navy-2);
+      user-select: none;
+    }
+
+    .switch {
+      position: relative;
+      width: 40px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .switch-track {
+      position: absolute;
+      inset: 0;
+      background: #cbd5e1;
+      border-radius: 999px;
+      transition: background 0.18s ease;
+    }
+
+    .switch-track::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      transition: transform 0.18s ease;
+    }
+
+    .switch input:checked + .switch-track {
+      background: var(--amber);
+    }
+
+    .switch input:checked + .switch-track::after {
+      transform: translateX(18px);
+    }
+
+    .quote-paper {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      color: #0f172a;
+    }
+
+    .qp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--navy);
+      flex-wrap: wrap;
+    }
+
+    .qp-brand {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .qp-logo {
+      max-height: 54px;
+      max-width: 120px;
+      object-fit: contain;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      padding: 3px;
+      background: #fff;
+    }
+
+    .qp-company-name {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 0 0 3px;
+    }
+
+    .qp-company-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .qp-doc-box {
+      text-align: right;
+    }
+
+    .qp-doc-title {
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: var(--amber-2);
+      margin: 0 0 4px;
+    }
+
+    .qp-doc-meta {
+      font-size: 12px;
+      color: var(--navy-3);
+      line-height: 1.45;
+    }
+
+    .qp-info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    .qp-info-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+    }
+
+    .qp-info-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .qp-info-main {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .qp-info-sub {
+      font-size: 12px;
+      color: var(--navy-3);
+      margin-top: 2px;
+    }
+
+    .qp-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 12.5px;
+    }
+
+    .qp-table th {
+      background: var(--navy);
+      color: #fff;
+      text-align: left;
+      padding: 9px 10px;
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .qp-table th:first-child { border-top-left-radius: 8px; }
+    .qp-table th:last-child { border-top-right-radius: 8px; text-align: right; }
+
+    .qp-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .qp-table td:last-child {
+      text-align: right;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .qp-totals {
+      margin-left: auto;
+      width: min(300px, 100%);
+      margin-top: 10px;
+    }
+
+    .qp-total-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 4px;
+      font-size: 13px;
+      color: var(--navy-3);
+    }
+
+    .qp-grand-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .qp-bank-box {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--blue-soft);
+      border: 1px solid #bfdbfe;
+      font-size: 12px;
+      color: #1e3a8a;
+    }
+
+    .qp-notes {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--navy-3);
+      white-space: pre-line;
+    }
+
+    .qp-watermark {
+      margin-top: 16px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-strong);
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .qp-watermark strong {
+      color: var(--amber-2);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-top: 4px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .status-Taslak { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+    .status-Gönderildi { background: var(--blue-soft); color: var(--blue); border-color: #bfdbfe; }
+    .status-Onaylandı { background: var(--green-soft); color: var(--green-dark); border-color: #bbf7d0; }
+    .status-Reddedildi { background: var(--red-soft); color: var(--red); border-color: #fecaca; }
+
+    .history-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+    }
+
+    .history-table th {
+      text-align: left;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    .history-table td {
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .plan-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .plan-card.pro-card {
+      border-color: var(--amber);
+      box-shadow: 0 12px 30px rgba(217, 119, 6, 0.14);
+      position: relative;
+    }
+
+    .plan-price {
+      font-size: 34px;
+      font-weight: 900;
+      color: var(--navy);
+      margin: 10px 0 4px;
+    }
+
+    .plan-price span {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .plan-features {
+      list-style: none;
+      padding: 0;
+      margin: 16px 0 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .plan-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--navy-2);
+    }
+
+    .pro-banner {
+      max-width: 920px;
+      margin: 0 auto 18px;
+      background: var(--navy);
+      color: #fff;
+      border-radius: 16px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .logo-upload-box {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px;
+      border: 2px dashed var(--border-strong);
+      border-radius: 12px;
+      background: var(--surface-2);
+      flex-wrap: wrap;
+    }
+
+    .logo-preview-thumb {
+      width: 84px;
+      height: 84px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 4px;
+    }
+
+    .logo-preview-thumb img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      width: min(560px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      padding: 20px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 0;
+    }
+
+    .wa-preview {
+      background: #efeae2;
+      border: 1px solid #d9d2c7;
+      border-radius: 12px;
+      padding: 14px;
+      margin: 12px 0;
+    }
+
+    .wa-bubble {
+      background: #d9fdd3;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      color: #111b21;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .toast-container {
+      position: fixed;
+      top: 76px;
+      right: 16px;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: min(360px, calc(100vw - 32px));
+    }
+
+    .toast {
+      background: var(--navy);
+      color: #fff;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      border-left: 4px solid var(--amber);
+      animation: slideIn 0.2s ease;
+    }
+
+    .toast.success { border-left-color: #22c55e; }
+    .toast.error { border-left-color: #ef4444; }
+
+    @keyframes slideIn {
+      from { transform: translateX(20px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    .mobile-bottom-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 14px;
+      box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.25);
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    @media (max-width: 1080px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .right-sticky {
+        position: static;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .grid-3, .grid-4, .stats-grid, .plans-grid, .secret-grid, .qp-info-grid {
+        grid-template-columns: 1fr;
+      }
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .field.span-2 {
+        grid-column: span 1;
+      }
+      .topbar-right {
+        display: none;
+      }
+      .mobile-bottom-bar {
+        display: flex;
+      }
+      .quote-paper {
+        padding: 16px;
+      }
+      .qp-doc-box {
+        text-align: left;
+      }
+    }
+
     @media print {
-      @page { size: A4; margin: 12mm; }
-      body { background: #fff !important; }
-      .topbar, .no-print, .left-column, .secret-panel, .action-bar, .auth-screen, .auth-loading, #tab-gecmis, #tab-profil { display: none !important; }
-      .container { max-width: 100% !important; padding: 0 !important; }
-      .workspace-grid { display: block !important; }
-      .quote-paper { border: none !important; box-shadow: none !important; padding: 0 !important; }
+      @page {
+        size: A4;
+        margin: 12mm;
+      }
+      body {
+        background: #fff !important;
+      }
+      .topbar,
+      .no-print,
+      .left-column,
+      .secret-panel,
+      .action-bar,
+      .action-bar-sub,
+      .mobile-bottom-bar,
+      .toast-container,
+      .modal-backdrop,
+      .auth-screen,
+      .auth-loading,
+      #tab-gecmis,
+      #tab-profil,
+      #tab-planlar {
+        display: none !important;
+      }
+      .container {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .workspace-grid {
+        display: block !important;
+      }
+      .right-sticky {
+        position: static !important;
+      }
+      .quote-paper {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        width: 100% !important;
+      }
+      .qp-table th {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .qp-grand-total {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .qp-bank-box, .qp-info-card, .qp-notes {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
     }
   </style>
 </head>
@@ -194,13 +1483,25 @@
   <div id="authScreen" class="auth-screen" style="display: none;">
     <div class="auth-card">
       <div class="auth-brand">
-        <div class="brand-mark">AT</div>
+        <div class="brand-mark">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="2" width="16" height="20" rx="2.5"></rect>
+            <line x1="8" y1="6" x2="16" y2="6"></line>
+            <line x1="8" y1="11" x2="10" y2="11"></line>
+            <line x1="14" y1="11" x2="16" y2="11"></line>
+            <line x1="8" y1="15" x2="10" y2="15"></line>
+            <line x1="14" y1="15" x2="16" y2="15"></line>
+            <line x1="8" y1="19" x2="16" y2="19"></line>
+          </svg>
+        </div>
         <div>
           <h1 class="auth-title">AtölyeTeklif</h1>
           <div class="auth-sub">Yetkili Kullanıcı Girişi</div>
         </div>
       </div>
+
       <div id="authError" class="auth-error"></div>
+
       <form id="loginForm">
         <div class="field" style="margin-bottom: 12px;">
           <label for="loginUsername">Kullanıcı Adı</label>
@@ -210,7 +1511,7 @@
           <label for="loginPassword">Şifre</label>
           <input class="input" id="loginPassword" type="password" placeholder="••••••" autocomplete="current-password" required />
         </div>
-        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 11px;">Giriş Yap</button>
+        <button type="submit" class="btn btn-primary" id="loginSubmitBtn" style="width: 100%; padding: 11px;">Giriş Yap</button>
       </form>
     </div>
   </div>
@@ -218,19 +1519,52 @@
   <div id="appShell" style="display: none;">
     <header class="topbar no-print">
       <div class="topbar-inner">
-        <div class="brand" id="brandHomeBtn">
-          <div class="brand-mark">AT</div>
-          <div>
-            <div class="brand-title">AtölyeTeklif</div>
+        <div class="brand" id="brandHomeBtn" title="Ana Ekrana Dön">
+          <div class="brand-mark">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="2" width="16" height="20" rx="2.5"></rect>
+              <line x1="8" y1="6" x2="16" y2="6"></line>
+              <line x1="8" y1="11" x2="10" y2="11"></line>
+              <line x1="14" y1="11" x2="16" y2="11"></line>
+              <line x1="8" y1="15" x2="10" y2="15"></line>
+              <line x1="14" y1="15" x2="16" y2="15"></line>
+              <line x1="8" y1="19" x2="16" y2="19"></line>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <div class="brand-title">
+              AtölyeTeklif
+              <span class="plan-pill" id="headerPlanPill">Ücretsiz</span>
+            </div>
             <div class="brand-sub">Atölye Maliyet &amp; Teklif Aracı</div>
           </div>
         </div>
-        <nav class="nav-tabs">
-          <button class="nav-tab active" data-tab="hesapla">Hesapla &amp; Teklif</button>
-          <button class="nav-tab" data-tab="gecmis">Kayıtlı Teklifler <span class="nav-badge" id="historyCountBadge">0</span></button>
-          <button class="nav-tab" data-tab="profil">Atölye Profilim</button>
+
+        <nav class="nav-tabs" aria-label="Ana sekmeler">
+          <button class="nav-tab active" data-tab="hesapla">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><path d="M16 14v4M8 14h.01M12 14h.01M8 18h.01M12 18h.01"></path></svg>
+            Hesapla &amp; Teklif
+          </button>
+          <button class="nav-tab" data-tab="gecmis">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>
+            Kayıtlı Teklifler
+            <span class="nav-badge" id="historyCountBadge">0</span>
+          </button>
+          <button class="nav-tab" data-tab="profil">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"></path><path d="M5 21V7l8-4v18"></path><path d="M19 21V11l-6-4"></path><path d="M9 9h.01M9 13h.01M9 17h.01"></path></svg>
+            Atölye Profilim
+          </button>
+          <button class="nav-tab" data-tab="planlar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            Planlar (Pro)
+          </button>
         </nav>
-        <div style="display:flex;align-items:center;gap:10px;">
+
+        <div class="topbar-right">
+          <button class="quota-chip" id="quotaChipBtn" title="Plan detaylarını gör">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.2"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3"></path></svg>
+            <span id="quotaChipText">Kalan: <strong>10/10</strong></span>
+          </button>
           <span style="font-size:12px;color:#cbd5e1;font-weight:600;" id="activeUserLabel"></span>
           <button class="logout-btn" id="logoutBtn" type="button">Çıkış</button>
         </div>
@@ -238,180 +1572,595 @@
     </header>
 
     <main class="container">
-      <!-- HESAPLA -->
+
       <section id="tab-hesapla" class="tab-view active">
         <div class="workspace-grid">
+
           <div class="left-column">
+
             <div class="card">
-              <div class="card-header"><h2 class="card-title">Sektör Seç</h2></div>
+              <div class="card-header" style="margin-bottom: 10px;">
+                <h2 class="card-title">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+                  Sektör Seç
+                </h2>
+                <span class="card-sub">İlgili sektör hesaplama aracını açar</span>
+              </div>
               <div class="templates-wrap" id="templatesWrap"></div>
             </div>
 
             <div class="card">
               <div class="card-header">
-                <h2 class="card-title">Müşteri ve Proje Bilgileri</h2>
-                <button class="btn btn-outline btn-sm" id="newQuoteTopBtn" type="button">Yeni Teklif / Sıfırla</button>
+                <h2 class="card-title">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                  Müşteri ve Proje Bilgileri
+                </h2>
+                <button class="btn btn-outline btn-sm" id="newQuoteTopBtn" type="button">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+                  Yeni Teklif / Sıfırla
+                </button>
               </div>
               <div class="grid-3">
-                <div class="field"><label>Teklif No</label><input class="input" id="quoteNo" placeholder="TKL-2026-001" /></div>
-                <div class="field"><label>Tarih</label><input class="input" id="quoteDate" type="date" /></div>
-                <div class="field"><label>Geçerlilik</label>
-                  <select class="input" id="validDays"><option value="7">7 Gün</option><option value="15" selected>15 Gün</option><option value="30">30 Gün</option></select>
+                <div class="field">
+                  <label for="quoteNo">Teklif No</label>
+                  <input class="input input-sm" id="quoteNo" type="text" placeholder="TKL-2026-001" />
+                </div>
+                <div class="field">
+                  <label for="quoteDate">Tarih</label>
+                  <input class="input input-sm" id="quoteDate" type="date" />
+                </div>
+                <div class="field">
+                  <label for="validDays">Geçerlilik Süresi</label>
+                  <select class="input input-sm" id="validDays">
+                    <option value="7">7 Gün</option>
+                    <option value="15" selected>15 Gün</option>
+                    <option value="30">30 Gün</option>
+                  </select>
                 </div>
               </div>
               <div class="grid-2" style="margin-top: 12px;">
-                <div class="field"><label>Müşteri Adı / Firma</label><input class="input" id="customerName" placeholder="Müşteri adı" /></div>
-                <div class="field"><label>Müşteri Telefonu (WhatsApp)</label><input class="input" id="customerPhone" type="tel" placeholder="05XX XXX XX XX" /></div>
+                <div class="field">
+                  <label for="customerName">Müşteri Adı / Firma</label>
+                  <input class="input input-sm" id="customerName" type="text" placeholder="Müşteri adı" />
+                </div>
+                <div class="field">
+                  <label for="customerPhone">Müşteri Telefonu (WhatsApp)</label>
+                  <input class="input input-sm" id="customerPhone" type="tel" placeholder="05XX XXX XX XX" />
+                </div>
               </div>
-              <div class="field" style="margin-top: 12px;"><label>Proje Başlığı</label><input class="input" id="projectTitle" placeholder="Örn: Epoksi Ceviz Yemek Masası" /></div>
+              <div class="field" style="margin-top: 12px;">
+                <label for="projectTitle">Proje Başlığı</label>
+                <input class="input input-sm" id="projectTitle" type="text" placeholder="Proje başlığını girin" />
+              </div>
             </div>
 
             <div class="card">
               <div class="card-header">
-                <h2 class="card-title">Ölçü &amp; Adet</h2>
-                <div class="seg-group">
+                <h2 class="card-title">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.3 8.7 8.7 21.3c-1 1-2.5 1-3.4 0l-2.6-2.6c-1-1-1-2.5 0-3.4L15.3 2.7c1-1 2.5-1 3.4 0l2.6 2.6c1 1 1 2.5 0 3.4Z"></path><path d="m7.5 10.5 2 2"></path><path d="m10.5 7.5 2 2"></path><path d="m13.5 4.5 2 2"></path><path d="m4.5 13.5 2 2"></path></svg>
+                  Ölçü &amp; Adet
+                </h2>
+                <div class="seg-group" role="group" aria-label="Ölçü birimi">
                   <button type="button" class="seg-btn active" data-unit="cm">cm</button>
                   <button type="button" class="seg-btn" data-unit="m">m</button>
                 </div>
               </div>
               <div class="grid-4">
-                <div class="field"><label>En (<span class="unit-label">cm</span>)</label><input class="input" id="dimWidth" type="number" min="0" step="0.1" value="0" /></div>
-                <div class="field"><label>Boy (<span class="unit-label">cm</span>)</label><input class="input" id="dimLength" type="number" min="0" step="0.1" value="0" /></div>
-                <div class="field"><label>Kalınlık (<span class="unit-label">cm</span>)</label><input class="input" id="dimHeight" type="number" min="0" step="0.1" value="0" /></div>
-                <div class="field"><label>Adet</label><input class="input" id="dimQty" type="number" min="1" step="1" value="1" /></div>
+                <div class="field">
+                  <label for="dimWidth">En (<span class="unit-label">cm</span>)</label>
+                  <input class="input input-sm" id="dimWidth" type="number" min="0" step="0.1" value="0" />
+                </div>
+                <div class="field">
+                  <label for="dimLength">Boy (<span class="unit-label">cm</span>)</label>
+                  <input class="input input-sm" id="dimLength" type="number" min="0" step="0.1" value="0" />
+                </div>
+                <div class="field">
+                  <label for="dimHeight">Kalınlık / Yük. (<span class="unit-label">cm</span>)</label>
+                  <input class="input input-sm" id="dimHeight" type="number" min="0" step="0.1" value="" placeholder="Ops." />
+                </div>
+                <div class="field">
+                  <label for="dimQty">Adet</label>
+                  <input class="input input-sm" id="dimQty" type="number" min="1" step="1" value="1" />
+                </div>
               </div>
+
               <div class="metrics-strip">
-                <div class="metric-badge">Toplam Alan: <strong id="calcAreaBadge">0,00 m²</strong></div>
-                <div class="metric-badge">Toplam Çevre: <strong id="calcPerimBadge">0,00 m</strong></div>
-                <div class="metric-badge">Hacim: <strong id="calcVolBadge">0,00 L</strong></div>
+                <div class="metric-badge">
+                  <span>Toplam Alan:</span>
+                  <strong id="calcAreaBadge">0,00 m²</strong>
+                </div>
+                <div class="metric-badge">
+                  <span>Toplam Çevre:</span>
+                  <strong id="calcPerimBadge">0,00 m</strong>
+                </div>
+                <div class="metric-badge" id="calcVolBadgeWrap" style="display: none;">
+                  <span>Hacim:</span>
+                  <strong id="calcVolBadge">0,00 L (0,000 m³)</strong>
+                </div>
               </div>
+
               <div class="helper-box" id="epoxyHelper">
                 <div>
-                  <strong style="color:#9a3412;font-size:12px;">Epoksi Döküm Hesaplayıcı</strong>
-                  <div style="font-size:12px;color:#7c2d12;">Tahmini reçine: <strong id="epoxyLitersText">0,0 L</strong></div>
+                  <div class="helper-box-title">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
+                    Epoksi Döküm Hesaplayıcı
+                  </div>
+                  <div style="font-size: 12px; color: #7c2d12; margin-top: 2px;">
+                    Tahmini reçine ihtiyacı: <strong id="epoxyLitersText">0,0 L</strong>
+                  </div>
                 </div>
-                <div style="display:flex;align-items:center;gap:10px;">
-                  <label style="font-size:12px;color:#9a3412;font-weight:600;">Döküm %<span id="epoxyRatioVal">35</span>
-                    <input type="range" id="epoxyRatioSlider" min="5" max="100" value="35" style="width:90px;accent-color:#ea580c;" />
+                <div class="helper-box-controls">
+                  <label style="font-size: 12px; font-weight: 600; color: #9a3412; display: flex; align-items: center; gap: 6px;">
+                    Döküm %<span id="epoxyRatioVal">35</span>
+                    <input type="range" id="epoxyRatioSlider" min="5" max="100" value="35" style="width: 90px; accent-color: #ea580c;" />
                   </label>
                   <button type="button" class="btn btn-primary btn-sm" id="applyEpoxyBtn">Reçineye Aktar</button>
+                </div>
+              </div>
+
+              <div class="helper-box" id="paintHelper" style="display: none;">
+                <div>
+                  <div class="helper-box-title">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 11V4a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v7"></path><rect x="3" y="11" width="18" height="4" rx="1"></rect><path d="M12 15v7"></path></svg>
+                    Boya Kat Sayısı
+                  </div>
+                  <div style="font-size: 12px; color: #7c2d12; margin-top: 2px;">
+                    Toplam boyanacak yüzey: <strong id="paintAreaText">0,00 m²</strong>
+                  </div>
+                </div>
+                <div class="helper-box-controls">
+                  <div class="seg-group" role="group" aria-label="Boya kat sayısı">
+                    <button type="button" class="seg-btn" data-coats="1">1 Kat</button>
+                    <button type="button" class="seg-btn active" data-coats="2">2 Kat</button>
+                    <button type="button" class="seg-btn" data-coats="3">3 Kat</button>
+                  </div>
                 </div>
               </div>
             </div>
 
             <div class="card">
               <div class="card-header">
-                <h2 class="card-title">Malzeme ve İşçilik Kalemleri</h2>
-                <button type="button" class="btn btn-outline btn-sm" id="addItemBtn">+ Kalem Ekle</button>
+                <div>
+                  <h2 class="card-title">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+                    Malzeme Kalemleri
+                  </h2>
+                  <div class="card-sub">m² veya çevre seçilen satırlar ölçüden otomatik beslenir</div>
+                </div>
+                <button type="button" class="btn btn-navy btn-sm" id="addItemBtn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                  Satır Ekle
+                </button>
               </div>
               <div class="items-table-wrap">
                 <table class="items-table">
-                  <thead><tr><th>Açıklama</th><th style="width:80px;">Miktar</th><th style="width:100px;">Birim Fiyat</th><th style="width:100px;text-align:right;">Tutar</th><th style="width:40px;"></th></tr></thead>
+                  <thead>
+                    <tr>
+                      <th style="width: 34%;">Kalem Adı</th>
+                      <th style="width: 22%;">Hesap Tipi</th>
+                      <th style="width: 14%;">Miktar</th>
+                      <th style="width: 16%;">Birim Fiyat (₺)</th>
+                      <th style="width: 11%; text-align: right;">Tutar</th>
+                      <th style="width: 3%;"></th>
+                    </tr>
+                  </thead>
                   <tbody id="itemsBody"></tbody>
                 </table>
               </div>
-              <div class="grid-3" style="margin-top: 12px;">
-                <div class="field"><label>Genel Gider / Fire (%)</label><input class="input" id="overheadPct" type="number" value="10" min="0" /></div>
-                <div class="field"><label>Kâr Marjı (%)</label><input class="input" id="profitPct" type="number" value="30" min="0" /></div>
-                <div class="field"><label>KDV (%)</label>
-                  <select class="input" id="vatPct"><option value="0">KDV Hariç (0%)</option><option value="10">10%</option><option value="20" selected>20%</option></select>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="5" x2="5" y2="19"></line><circle cx="6.5" cy="6.5" r="2.5"></circle><circle cx="17.5" cy="17.5" r="2.5"></circle></svg>
+                  Fire, İşçilik, Kâr ve Vergi
+                </h2>
+              </div>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label for="wastePct">Fire / Zayiat Oranı (%)</label>
+                  <div class="slider-row">
+                    <input type="range" id="wasteSlider" min="0" max="40" step="1" value="0" />
+                    <input class="input input-sm" id="wastePct" type="number" min="0" max="100" step="1" value="0" />
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label>
+                    <span>İşçilik Maliyeti (₺)</span>
+                    <span class="seg-group" style="padding: 1px;">
+                      <button type="button" class="seg-btn active" data-labor-mode="fixed" style="padding: 2px 7px; font-size: 11px;">Sabit</button>
+                      <button type="button" class="seg-btn" data-labor-mode="m2" style="padding: 2px 7px; font-size: 11px;">m² başı</button>
+                    </span>
+                  </label>
+                  <input class="input input-sm" id="laborCost" type="number" min="0" step="50" value="0" />
                 </div>
               </div>
-              <div class="field" style="margin-top: 12px;"><label>Teklif Notları</label><textarea class="input" id="quoteNotes" placeholder="Teslim süresi, ödeme şartları, garanti..."></textarea></div>
+
+              <div class="grid-2" style="margin-top: 14px;">
+                <div class="field">
+                  <label for="extraCost">Ek Masraf (Nakliye / Montaj / Kargo ₺)</label>
+                  <input class="input input-sm" id="extraCost" type="number" min="0" step="50" value="0" />
+                </div>
+
+                <div class="field">
+                  <label for="marginPct">Kâr Marjı (%)</label>
+                  <div class="slider-row">
+                    <input type="range" id="marginSlider" min="0" max="150" step="1" value="0" />
+                    <input class="input input-sm" id="marginPct" type="number" min="0" max="500" step="1" value="0" />
+                  </div>
+                  <div class="quick-pills" id="marginQuickPills">
+                    <button type="button" class="q-pill" data-margin="25">%25</button>
+                    <button type="button" class="q-pill" data-margin="40">%40</button>
+                    <button type="button" class="q-pill" data-margin="60">%60</button>
+                    <button type="button" class="q-pill" data-margin="100">%100</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid-3" style="margin-top: 14px;">
+                <div class="field">
+                  <label>
+                    <span>İndirim</span>
+                    <span class="seg-group" style="padding: 1px;">
+                      <button type="button" class="seg-btn active" data-disc-mode="tl" style="padding: 2px 7px; font-size: 11px;">₺</button>
+                      <button type="button" class="seg-btn" data-disc-mode="pct" style="padding: 2px 7px; font-size: 11px;">%</button>
+                    </span>
+                  </label>
+                  <input class="input input-sm" id="discountVal" type="number" min="0" step="10" value="0" />
+                </div>
+
+                <div class="field">
+                  <label for="vatRate">KDV Oranı</label>
+                  <select class="input input-sm" id="vatRate">
+                    <option value="0" selected>KDV Hariç (%0)</option>
+                    <option value="10">%10 KDV</option>
+                    <option value="20">%20 KDV</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label>Fiyatı Yuvarla</label>
+                  <div class="quick-pills" style="margin-top: 2px;">
+                    <button type="button" class="q-pill" data-round="100">100 ₺ katı</button>
+                    <button type="button" class="q-pill" data-round="500">500 ₺ katı</button>
+                    <button type="button" class="q-pill active" data-round="0">Sıfırla</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field" style="margin-top: 14px;">
+                <label for="quoteNotes">Teklif Notları / Ödeme ve Teslim Şartları</label>
+                <textarea id="quoteNotes" placeholder="Ödeme, teslim süresi ve garanti şartları..."></textarea>
+              </div>
             </div>
           </div>
 
           <div class="right-sticky">
+
             <div class="secret-panel no-print">
-              <span class="secret-tag">Gizli Maliyet Analizi (Müşteri Görmez)</span>
-              <div class="secret-grid">
-                <div class="kpi-box"><div class="kpi-label">Ham Maliyet</div><div class="kpi-value" id="kpiCost">0 ₺</div></div>
-                <div class="kpi-box highlight"><div class="kpi-label">Net Kâr</div><div class="kpi-value" id="kpiProfit" style="color:#86efac;">0 ₺</div></div>
-                <div class="kpi-box"><div class="kpi-label">KDV Dahil Teklif</div><div class="kpi-value" id="kpiTotal">0 ₺</div></div>
+              <div class="secret-top">
+                <div style="font-weight: 700; font-size: 14px;">Atölye Maliyet &amp; Kâr Özeti</div>
+                <span class="secret-tag">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                  Müşteri görmez
+                </span>
               </div>
+
+              <div class="secret-grid">
+                <div class="kpi-box">
+                  <div class="kpi-label">Net Maliyet</div>
+                  <div class="kpi-value" id="kpiNetCost">0 ₺</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="kpi-label">Teklif Fiyatı (KDV Dahil)</div>
+                  <div class="kpi-value" id="kpiOfferPrice">0 ₺</div>
+                </div>
+                <div class="kpi-box highlight">
+                  <div class="kpi-label">Net Kâr</div>
+                  <div class="kpi-value" id="kpiProfit">0 ₺</div>
+                  <div class="kpi-sub" id="kpiMarginSub">Marj: %0</div>
+                </div>
+              </div>
+
+              <div class="dist-bar" id="distBar" title="Maliyet ve Kâr Dağılımı">
+                <div class="dist-seg" id="segMat" style="background: #3b82f6; width: 0%;"></div>
+                <div class="dist-seg" id="segWaste" style="background: #f59e0b; width: 0%;"></div>
+                <div class="dist-seg" id="segLabor" style="background: #8b5cf6; width: 0%;"></div>
+                <div class="dist-seg" id="segExtra" style="background: #64748b; width: 0%;"></div>
+                <div class="dist-seg" id="segProfit" style="background: #22c55e; width: 0%;"></div>
+              </div>
+              <div class="dist-legend" id="distLegend"></div>
             </div>
 
             <div class="action-bar no-print">
-              <button type="button" class="btn btn-primary" id="saveQuoteBtn">Buluta Kaydet</button>
-              <button type="button" class="btn btn-whatsapp" id="waBtn">WhatsApp Gönder</button>
-              <button type="button" class="btn btn-navy" id="printBtn">PDF / Yazdır</button>
+              <button type="button" class="btn btn-whatsapp" id="whatsappBtn">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                WhatsApp'tan Gönder
+              </button>
+              <button type="button" class="btn btn-navy" id="printPdfBtn">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                PDF İndir / Yazdır
+              </button>
+              <button type="button" class="btn btn-primary" id="saveQuoteBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                Teklifi Kaydet
+              </button>
+              <button type="button" class="btn btn-outline" id="resetQuoteBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+                Yeni Teklif / Sıfırla
+              </button>
             </div>
 
-            <div class="quote-paper">
+            <div class="action-bar-sub no-print">
+              <label class="switch-label">
+                <span class="switch">
+                  <input type="checkbox" id="showDetailsToggle" />
+                  <span class="switch-track"></span>
+                </span>
+                Müşteriye kalem detaylarını göster
+              </label>
+              <span style="font-size: 11.5px; color: var(--text-muted);" id="pdfModeBadge">Özet görünüm</span>
+            </div>
+
+            <div class="quote-paper" id="quotePaper">
               <div class="qp-header">
-                <div>
-                  <h2 style="margin:0;font-size:18px;color:var(--navy);" id="pCompany">AtölyeTeklif</h2>
-                  <div style="font-size:12px;color:var(--text-muted);" id="pCompanyMeta"></div>
+                <div class="qp-brand">
+                  <img id="qpLogoImg" class="qp-logo" alt="Atölye Logosu" style="display: none;" />
+                  <div>
+                    <h3 class="qp-company-name" id="qpCompanyName">Atölyeniz</h3>
+                    <div class="qp-company-meta" id="qpCompanyMeta"></div>
+                  </div>
                 </div>
-                <div style="text-align:right;">
-                  <div class="qp-doc-title">TEKLİF</div>
-                  <div style="font-size:12px;">No: <strong id="pNo">-</strong><br>Tarih: <span id="pDate">-</span><br>Geçerlilik: <span id="pValid">15 Gün</span></div>
+                <div class="qp-doc-box">
+                  <div class="qp-doc-title">TEKLİF FORMU</div>
+                  <div class="qp-doc-meta" id="qpDocMeta"></div>
                 </div>
               </div>
+
               <div class="qp-info-grid">
                 <div class="qp-info-card">
-                  <div class="qp-info-label">Müşteri</div>
-                  <div style="font-weight:700;" id="pCustomer">-</div>
-                  <div style="font-size:12px;color:var(--text-muted);" id="pCustomerPhone"></div>
+                  <div class="qp-info-label">Müşteri Bilgileri</div>
+                  <div class="qp-info-main" id="qpCustomerName">—</div>
+                  <div class="qp-info-sub" id="qpCustomerPhone">—</div>
                 </div>
                 <div class="qp-info-card">
-                  <div class="qp-info-label">Proje</div>
-                  <div style="font-weight:700;" id="pProject">-</div>
+                  <div class="qp-info-label">Proje &amp; Ölçüler</div>
+                  <div class="qp-info-main" id="qpProjectTitle">—</div>
+                  <div class="qp-info-sub" id="qpProjectDims">—</div>
                 </div>
               </div>
+
               <table class="qp-table">
-                <thead><tr><th>Açıklama</th><th style="text-align:right;">Miktar</th><th style="text-align:right;">Birim</th><th style="text-align:right;">Tutar</th></tr></thead>
-                <tbody id="pItems"></tbody>
+                <thead>
+                  <tr>
+                    <th>Açıklama</th>
+                    <th style="width: 110px;">Miktar / Birim</th>
+                    <th style="width: 120px;">Tutar</th>
+                  </tr>
+                </thead>
+                <tbody id="qpTableBody"></tbody>
               </table>
-              <div class="qp-totals">
-                <div class="qp-total-row"><span>Ara Toplam</span><strong id="pSub">0 ₺</strong></div>
-                <div class="qp-total-row"><span id="pVatLabel">KDV (%20)</span><strong id="pVat">0 ₺</strong></div>
-                <div class="qp-grand-total"><span>Genel Toplam</span><span id="pGrand">0 ₺</span></div>
+
+              <div class="qp-totals" id="qpTotals"></div>
+
+              <div class="qp-bank-box" id="qpBankBox" style="display: none;"></div>
+
+              <div class="qp-notes" id="qpNotes" style="display: none;"></div>
+
+              <div class="qp-watermark" id="qpWatermark">
+                Bu teklif <strong>AtölyeTeklif</strong> ile hazırlandı — kendi teklifini ücretsiz oluştur
               </div>
-              <div class="qp-box" id="pNotesBox" style="background:var(--surface-2);border:1px solid var(--border);display:none;"></div>
-              <div class="qp-box" id="pBankBox" style="background:var(--blue-soft);border:1px solid #bfdbfe;color:#1e3a8a;display:none;"></div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- GEÇMİŞ -->
       <section id="tab-gecmis" class="tab-view">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Toplam Teklif</div>
+            <div class="stat-value" id="statTotalCount">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Onaylanan Ciro</div>
+            <div class="stat-value" id="statApprovedRev" style="color: var(--green-dark);">0 ₺</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Bekleyen Teklifler</div>
+            <div class="stat-value" id="statPendingRev" style="color: var(--amber-2);">0 ₺</div>
+          </div>
+        </div>
+
         <div class="card">
           <div class="card-header">
-            <h2 class="card-title">Kayıtlı Tekliflerim</h2>
-            <button type="button" class="btn btn-outline btn-sm" id="newQuoteHistoryBtn">+ Yeni Teklif</button>
+            <div>
+              <h2 class="card-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                Teklif Geçmişi
+              </h2>
+              <div class="card-sub">Tüm kayıtlar bulutta hesabınıza özel güvenle saklanır</div>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+              <input class="input input-sm" id="historySearch" type="search" placeholder="Müşteri, proje veya no ara..." style="width: 240px;" />
+              <button type="button" class="btn btn-danger-soft btn-sm" id="clearHistoryBtn">Geçmişi Sıfırla</button>
+            </div>
           </div>
-          <div style="overflow-x:auto;">
+
+          <div style="overflow-x: auto;">
             <table class="history-table">
-              <thead><tr><th>Teklif No</th><th>Müşteri</th><th>Proje</th><th>Tarih</th><th>Tutar</th><th>İşlem</th></tr></thead>
-              <tbody id="historyBody"></tbody>
+              <thead>
+                <tr>
+                  <th>Teklif No</th>
+                  <th>Müşteri &amp; Proje</th>
+                  <th>Tarih</th>
+                  <th>Teklif Tutarı</th>
+                  <th>Tahmini Kâr</th>
+                  <th>Durum</th>
+                  <th style="text-align: right;">İşlemler</th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody"></tbody>
             </table>
           </div>
         </div>
       </section>
 
-      <!-- PROFİL -->
       <section id="tab-profil" class="tab-view">
-        <div class="card" style="max-width:680px;">
-          <div class="card-header"><h2 class="card-title">Atölye Profil Bilgilerim</h2></div>
-          <div class="grid-2">
-            <div class="field"><label>Atölye / Firma Adı</label><input class="input" id="profName" placeholder="Örn: HolyWood Atölye" /></div>
-            <div class="field"><label>Telefon</label><input class="input" id="profPhone" placeholder="05XX XXX XX XX" /></div>
-
+        <div class="card" style="max-width: 860px; margin: 0 auto;">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"></path><path d="M5 21V7l8-4v18"></path><path d="M19 21V11l-6-4"></path></svg>
+                Atölye Profilim
+              </h2>
+              <div class="card-sub">Bilgiler canlı teklif kartına ve PDF çıktısına otomatik yansır</div>
+            </div>
+            <button type="button" class="btn btn-primary" id="saveProfileBtn">Profili Kaydet</button>
           </div>
-          <div class="field" style="margin-top: 12px;"><label>Adres / Şehir</label><input class="input" id="profAddress" placeholder="Kayseri" /></div>
-          <div class="field" style="margin-top: 12px;"><label>IBAN / Banka Bilgisi</label><input class="input" id="profIban" placeholder="TR00 0000 0000 0000 0000 0000 00" /></div>
-          <button type="button" class="btn btn-primary" id="saveProfileBtn" style="margin-top: 16px;">Profili Kaydet</button>
+
+          <div class="logo-upload-box" style="margin-bottom: 18px;">
+            <div class="logo-preview-thumb" id="profileLogoThumb">Logo Yok</div>
+            <div style="flex: 1; min-width: 200px;">
+              <div style="font-weight: 700; margin-bottom: 4px;">Atölye Logosu <span class="plan-pill pro" style="margin-left: 6px;">Pro'da Aktif</span></div>
+              <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px;">PNG/JPG/WebP yükleyebilirsiniz. Pro modu açıkken teklif kartında ve PDF'te görünür.</div>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <label class="btn btn-outline btn-sm" style="cursor: pointer;">
+                  Logo Yükle
+                  <input type="file" id="logoFileInput" accept="image/*" style="display: none;" />
+                </label>
+                <button type="button" class="btn btn-danger-soft btn-sm" id="removeLogoBtn">Logoyu Kaldır</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="profName">Atölye / Firma Adı</label>
+              <input class="input" id="profName" type="text" placeholder="Atölye veya firma adı" />
+            </div>
+            <div class="field">
+              <label for="profPhone">Telefon</label>
+              <input class="input" id="profPhone" type="tel" placeholder="05XX XXX XX XX" />
+            </div>
+            <div class="field">
+              <label for="profEmail">E-Posta</label>
+              <input class="input" id="profEmail" type="email" placeholder="bilgi@atolye.com" />
+            </div>
+            <div class="field">
+              <label for="profTax">Vergi Dairesi / Vergi No</label>
+              <input class="input" id="profTax" type="text" placeholder="Vergi dairesi / vergi no" />
+            </div>
+            <div class="field span-2">
+              <label for="profAddress">Adres</label>
+              <input class="input" id="profAddress" type="text" placeholder="Açık adres" />
+            </div>
+            <div class="field">
+              <label for="profBank">Banka Adı</label>
+              <input class="input" id="profBank" type="text" placeholder="Banka adı" />
+            </div>
+            <div class="field">
+              <label for="profIban">IBAN</label>
+              <input class="input" id="profIban" type="text" placeholder="TR00 0000 0000 0000 0000 0000 00" />
+            </div>
+            <div class="field span-2">
+              <label for="profDefaultNotes">Varsayılan Teklif Notları / Kapora Şartları</label>
+              <textarea id="profDefaultNotes" rows="3" placeholder="Tekliflerde otomatik görünecek ödeme ve teslim şartları..."></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-planlar" class="tab-view">
+        <div class="pro-banner">
+          <div>
+            <div style="font-size: 16px; font-weight: 800; margin-bottom: 3px;">Pro Modunu Önizle</div>
+            <div style="font-size: 13px; color: #cbd5e1;">Açtığınızda sınırsız teklif, logosuz/imzasız PDF, atölye logosu ve IBAN kutusu anında aktif olur.</div>
+          </div>
+          <label class="switch-label" style="color: #fff; font-size: 14px;">
+            <span class="switch">
+              <input type="checkbox" id="proToggleInput" />
+              <span class="switch-track"></span>
+            </span>
+            <span id="proToggleLabel">Ücretsiz Mod</span>
+          </label>
+        </div>
+
+        <div class="plans-grid">
+          <div class="plan-card">
+            <div style="font-weight: 800; font-size: 18px; color: var(--navy);">Ücretsiz</div>
+            <div class="card-sub">Yeni başlayan atölyeler için</div>
+            <div class="plan-price">0 ₺ <span>/ ay</span></div>
+            <ul class="plan-features">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Tüm sektör araçları ve otomatik hesaplayıcı</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Aylık <strong>10 teklif</strong> kaydetme hakkı</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> WhatsApp paylaşımı ve PDF yazdırma</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> PDF altında küçük "AtölyeTeklif ile hazırlandı" imzası</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> Logo ve IBAN kutusu gizlidir</li>
+            </ul>
+            <button type="button" class="btn btn-outline" id="selectFreePlanBtn">Ücretsiz Modda Kullan</button>
+          </div>
+
+          <div class="plan-card pro-card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div style="font-weight: 800; font-size: 18px; color: var(--navy);">Pro Atölye</div>
+              <span class="plan-pill pro">En Popüler</span>
+            </div>
+            <div class="card-sub">Büyüyen usta ve atölyeler için</div>
+            <div class="plan-price">250 ₺ <span>/ ay</span></div>
+            <ul class="plan-features">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> <strong>Sınırsız</strong> teklif oluşturma ve kayıt</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> PDF çıktısında <strong>AtölyeTeklif imzası kalkar</strong></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Kendi <strong>atölye logonuz</strong> teklif kartında görünür</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> <strong>IBAN &amp; Vergi Bilgisi</strong> kutusu aktif olur</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Öncelikli WhatsApp destek hattı</li>
+            </ul>
+            <button type="button" class="btn btn-primary" id="selectProPlanBtn">Pro Modunu Önizle</button>
+          </div>
         </div>
       </section>
     </main>
   </div>
 
+  <div class="mobile-bottom-bar no-print" id="mobileBottomBar">
+    <div>
+      <div style="font-size: 11px; color: #cbd5e1;">Teklif Tutarı</div>
+      <div style="font-size: 18px; font-weight: 800; color: #fbbf24;" id="mobileTotalPrice">0 ₺</div>
+    </div>
+    <div style="display: flex; gap: 8px;">
+      <button type="button" class="btn btn-outline btn-sm" id="mobileScrollPdfBtn" style="background: #1e293b; color: #fff; border-color: #475569;">Teklif Kartı</button>
+      <button type="button" class="btn btn-whatsapp btn-sm" id="mobileWaBtn">WhatsApp</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop no-print" id="waModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">WhatsApp Teklif Mesajı</h3>
+        <button type="button" class="btn-icon" id="closeWaModalBtn" aria-label="Kapat">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div style="font-size: 12.5px; color: var(--text-muted);">
+        Mesajı kopyalayabilir veya doğrudan müşterinin WhatsApp sohbetinde açabilirsiniz.
+      </div>
+      <div class="wa-preview">
+        <div class="wa-bubble" id="waMessagePreview"></div>
+      </div>
+      <div style="display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap;">
+        <button type="button" class="btn btn-outline" id="copyWaTextBtn">Metni Kopyala</button>
+        <button type="button" class="btn btn-whatsapp" id="openWaLinkBtn">WhatsApp'ı Aç</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container no-print" id="toastContainer"></div>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getDatabase, ref, get, set, push, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { getDatabase, ref, get, set } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyD9UszeNakJmY1VAx_1Xi4GDrdsAFoLTpk",
@@ -428,275 +2177,1070 @@
     const auth = getAuth(app);
     const db = getDatabase(app);
 
+    const FREE_QUOTA = 10;
+
+    const fmtMoney = new Intl.NumberFormat('tr-TR', {
+      style: 'currency',
+      currency: 'TRY',
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+
+    const fmtNum = (n, d = 2) =>
+      new Intl.NumberFormat('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d }).format(Number(n) || 0);
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function todayISO() {
+      const d = new Date();
+      const pad = (x) => String(x).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    }
+
+    function formatDateTR(iso) {
+      if (!iso) return '—';
+      const parts = iso.split('-');
+      if (parts.length !== 3) return iso;
+      return `${parts[2]}.${parts[1]}.${parts[0]}`;
+    }
+
+    function addDaysTR(iso, days) {
+      if (!iso) return '—';
+      const d = new Date(iso + 'T12:00:00');
+      d.setDate(d.getDate() + Number(days || 0));
+      const pad = (x) => String(x).padStart(2, '0');
+      return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()}`;
+    }
+
+    function showToast(message, type = 'info') {
+      const wrap = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = `toast ${type}`;
+      el.textContent = message;
+      wrap.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 2800);
+    }
+
     const TEMPLATES = [
-      { id: "epoksi", name: "Epoksi Masa", items: [{ desc: "Ceviz Ağacı Tabla", qty: 1, price: 3500 }, { desc: "Epoksi Reçine (L/kg)", qty: 4, price: 450 }, { desc: "İşçilik & Zımpara", qty: 1, price: 2000 }] },
-      { id: "mobilya", name: "Marangoz / Mobilya", items: [{ desc: "MDF / Masif Panel", qty: 1, price: 2200 }, { desc: "Aksesuar & Menteşe", qty: 1, price: 400 }, { desc: "İşçilik & Montaj", qty: 1, price: 1500 }] },
-      { id: "demir", name: "Demir / Ferforje", items: [{ desc: "Profil Demir", qty: 1, price: 1800 }, { desc: "Kaynak & Boya", qty: 1, price: 1200 }] },
-      { id: "bos", name: "Boş Şablon", items: [{ desc: "Malzeme / İşçilik", qty: 1, price: 0 }] }
+      { id: 'epoksi', name: 'Epoksi & Ahşap', unit: 'cm' },
+      { id: 'marangoz', name: 'Marangoz / Mobilya', unit: 'cm' },
+      { id: 'cambalkon', name: 'Cam Balkon', unit: 'cm' },
+      { id: 'demir', name: 'Demir Doğrama', unit: 'cm' },
+      { id: 'tabela', name: 'Tabelacı / Reklam', unit: 'cm' },
+      { id: 'boya', name: 'Boya & Tadilat', unit: 'm' }
     ];
 
+    const DEFAULT_PROFILE = {
+      name: '',
+      phone: '',
+      email: '',
+      address: '',
+      tax: '',
+      bank: '',
+      iban: '',
+      defaultNotes: '',
+      logo: ''
+    };
+
     let currentUser = null;
-    let dimUnit = "cm";
-    let items = JSON.parse(JSON.stringify(TEMPLATES[0].items));
-    let profile = { name: "", phone: "", address: "", iban: "" };
-    let quotes = {};
+    let eventsBound = false;
 
-    const $ = id => document.getElementById(id);
-    const fmt = n => new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n || 0) + " ₺";
+    let state = {
+      activeTab: 'hesapla',
+      templateId: 'epoksi',
+      unit: 'cm',
+      laborMode: 'fixed',
+      discMode: 'tl',
+      roundTo: 0,
+      paintCoats: 2,
+      epoxyRatio: 35,
+      showDetails: false,
+      items: [],
+      profile: { ...DEFAULT_PROFILE },
+      history: [],
+      isPro: false,
+      monthlyCount: 0,
+      seq: 1
+    };
 
-    // Güvenlik zaman aşımı: bağlantı gecikirse yükleniyor ekranında kalmasın
-    const loadingGuard = setTimeout(() => {
-      if ($("authLoading").style.display !== "none") {
-        $("authLoading").style.display = "none";
-        $("authScreen").style.display = "flex";
+    let lastCalc = {};
+
+    function userRef(path) {
+      return ref(db, `users/${currentUser.uid}${path ? '/' + path : ''}`);
+    }
+
+    async function cloudSave(path, value) {
+      if (!currentUser) return;
+      try {
+        await set(userRef(path), value);
+      } catch (e) {
+        console.warn('Bulut kayıt hatası:', e);
+        showToast('Bulut kayıt sırasında bağlantı hatası oluştu.', 'error');
       }
-    }, 4000);
+    }
+
+    function nextQuoteNo() {
+      return `TKL-2026-${String(state.seq).padStart(3, '0')}`;
+    }
+
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      document.querySelectorAll('.nav-tab').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+      document.querySelectorAll('.tab-view').forEach((view) => {
+        view.classList.toggle('active', view.id === `tab-${tabId}`);
+      });
+      if (tabId === 'gecmis') renderHistory();
+      if (tabId === 'profil') loadProfileToForm();
+      if (tabId === 'planlar') syncProUI();
+    }
 
     function renderTemplates() {
-      $("templatesWrap").innerHTML = TEMPLATES.map((t, i) =>
-        `<button type="button" class="tpl-btn ${i===0?'active':''}" data-tpl="${t.id}">${t.name}</button>`
-      ).join("");
-      $("templatesWrap").querySelectorAll(".tpl-btn").forEach(btn => {
-        btn.onclick = () => {
-          $("templatesWrap").querySelectorAll(".tpl-btn").forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
-          const tpl = TEMPLATES.find(x => x.id === btn.dataset.tpl);
-          items = JSON.parse(JSON.stringify(tpl.items));
-          $("epoxyHelper").style.display = btn.dataset.tpl === "epoksi" ? "flex" : "none";
-          renderItems(); recalc();
-        };
+      const wrap = document.getElementById('templatesWrap');
+      wrap.innerHTML = TEMPLATES.map(
+        (t) =>
+          `<button type="button" class="tpl-btn ${t.id === state.templateId ? 'active' : ''}" data-tpl="${t.id}">${escapeHtml(t.name)}</button>`
+      ).join('');
+      wrap.querySelectorAll('.tpl-btn').forEach((btn) => {
+        btn.addEventListener('click', () => applyTemplate(btn.dataset.tpl));
       });
     }
 
-    function renderItems() {
-      $("itemsBody").innerHTML = items.map((it, idx) => `
-        <tr>
-          <td><input class="input" data-idx="${idx}" data-k="desc" value="${it.desc}" /></td>
-          <td><input class="input" type="number" min="0" step="0.1" data-idx="${idx}" data-k="qty" value="${it.qty}" /></td>
-          <td><input class="input" type="number" min="0" step="1" data-idx="${idx}" data-k="price" value="${it.price}" /></td>
-          <td style="font-weight:700;text-align:right;white-space:nowrap;">${fmt(it.qty * it.price)}</td>
-          <td><button type="button" class="btn btn-danger-soft btn-sm" data-del="${idx}">X</button></td>
-        </tr>
-      `).join("");
-      $("itemsBody").querySelectorAll("input").forEach(inp => {
-        inp.oninput = () => {
-          const idx = +inp.dataset.idx, k = inp.dataset.k;
-          items[idx][k] = k === "desc" ? inp.value : (parseFloat(inp.value) || 0);
-          recalc();
-        };
-      });
-      $("itemsBody").querySelectorAll("[data-del]").forEach(btn => {
-        btn.onclick = () => { items.splice(+btn.dataset.del, 1); renderItems(); recalc(); };
+    function applyTemplate(tplId, silent = false) {
+      const tpl = TEMPLATES.find((t) => t.id === tplId);
+      if (!tpl) return;
+      state.templateId = tpl.id;
+      state.unit = tpl.unit;
+
+      document.querySelectorAll('[data-unit]').forEach((b) => b.classList.toggle('active', b.dataset.unit === state.unit));
+      document.querySelectorAll('.unit-label').forEach((el) => (el.textContent = state.unit));
+
+      document.getElementById('epoxyHelper').style.display = tpl.id === 'epoksi' ? 'flex' : 'none';
+      document.getElementById('paintHelper').style.display = tpl.id === 'boya' ? 'flex' : 'none';
+
+      renderTemplates();
+      renderItemsTable();
+      recalculate();
+      if (!silent) showToast(`${tpl.name} seçildi.`, 'info');
+    }
+
+    function getDimensions() {
+      const w = parseFloat(document.getElementById('dimWidth').value) || 0;
+      const l = parseFloat(document.getElementById('dimLength').value) || 0;
+      const h = parseFloat(document.getElementById('dimHeight').value) || 0;
+      const qty = Math.max(1, parseInt(document.getElementById('dimQty').value, 10) || 1);
+      const factor = state.unit === 'cm' ? 0.01 : 1;
+      const wM = w * factor;
+      const lM = l * factor;
+      const hM = h * factor;
+      const areaSingle = wM * lM;
+      const perimSingle = 2 * (wM + lM);
+      const totalArea = areaSingle * qty;
+      const totalPerim = perimSingle * qty;
+      const totalVolM3 = areaSingle * hM * qty;
+      const totalVolLiters = totalVolM3 * 1000;
+      return { w, l, h, qty, totalArea, totalPerim, totalVolM3, totalVolLiters };
+    }
+
+    function renderItemsTable() {
+      const tbody = document.getElementById('itemsBody');
+      const dims = getDimensions();
+      if (state.items.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#64748b;padding:18px;border-radius:10px;">Henüz malzeme satırı yok. "+ Satır Ekle" butonuna tıklayarak ekleyebilirsiniz.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = state.items
+        .map((item, idx) => {
+          const isAuto = item.type === 'm2' || item.type === 'perim';
+          const displayQty =
+            item.type === 'm2'
+              ? dims.totalArea
+              : item.type === 'perim'
+              ? dims.totalPerim
+              : Number(item.qty) || 0;
+          const lineTotal = displayQty * (Number(item.price) || 0);
+          return `
+            <tr data-idx="${idx}">
+              <td>
+                <input class="input input-sm item-name" type="text" value="${escapeHtml(item.name)}" placeholder="Malzeme adı" />
+              </td>
+              <td>
+                <select class="input input-sm item-type">
+                  <option value="fixed" ${item.type === 'fixed' ? 'selected' : ''}>Sabit / Adet</option>
+                  <option value="m2" ${item.type === 'm2' ? 'selected' : ''}>m² Başına</option>
+                  <option value="perim" ${item.type === 'perim' ? 'selected' : ''}>Çevre / Metretül</option>
+                  <option value="liter" ${item.type === 'liter' ? 'selected' : ''}>Litre / kg</option>
+                </select>
+              </td>
+              <td>
+                <input class="input input-sm item-qty" type="number" min="0" step="0.01" value="${isAuto ? displayQty.toFixed(2) : item.qty}" ${isAuto ? 'readonly style="background:#f1f5f9;font-weight:700;"' : ''} />
+                ${isAuto ? `<div class="auto-hint">Ölçüden otomatik</div>` : ''}
+              </td>
+              <td>
+                <input class="input input-sm item-price" type="number" min="0" step="1" value="${item.price}" />
+              </td>
+              <td class="line-total">${fmtMoney.format(lineTotal)}</td>
+              <td>
+                <button type="button" class="btn-icon item-del" title="Satırı sil">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6M14 11v6"></path></svg>
+                </button>
+              </td>
+            </tr>
+          `;
+        })
+        .join('');
+
+      tbody.querySelectorAll('tr').forEach((tr) => {
+        const idx = Number(tr.dataset.idx);
+        tr.querySelector('.item-name').addEventListener('input', (e) => {
+          state.items[idx].name = e.target.value;
+          recalculate(false);
+        });
+        tr.querySelector('.item-type').addEventListener('change', (e) => {
+          state.items[idx].type = e.target.value;
+          renderItemsTable();
+          recalculate();
+        });
+        tr.querySelector('.item-qty').addEventListener('input', (e) => {
+          state.items[idx].qty = parseFloat(e.target.value) || 0;
+          recalculate(false);
+          tr.querySelector('.line-total').textContent = fmtMoney.format(
+            (state.items[idx].qty || 0) * (Number(state.items[idx].price) || 0)
+          );
+        });
+        tr.querySelector('.item-price').addEventListener('input', (e) => {
+          state.items[idx].price = parseFloat(e.target.value) || 0;
+          const d = getDimensions();
+          const q =
+            state.items[idx].type === 'm2'
+              ? d.totalArea
+              : state.items[idx].type === 'perim'
+              ? d.totalPerim
+              : Number(state.items[idx].qty) || 0;
+          tr.querySelector('.line-total').textContent = fmtMoney.format(q * state.items[idx].price);
+          recalculate(false);
+        });
+        tr.querySelector('.item-del').addEventListener('click', () => {
+          state.items.splice(idx, 1);
+          renderItemsTable();
+          recalculate();
+        });
       });
     }
 
-    function recalc() {
-      const mul = dimUnit === "m" ? 100 : 1;
-      const w = (parseFloat($("dimWidth").value) || 0) * mul;
-      const l = (parseFloat($("dimLength").value) || 0) * mul;
-      const h = (parseFloat($("dimHeight").value) || 0) * mul;
-      const q = parseFloat($("dimQty").value) || 1;
-      const volL = ((w * l * h) / 1000) * q;
-      const ratioPct = parseFloat($("epoxyRatioSlider").value) || 35;
-      const resinL = volL * (ratioPct / 100);
+    function recalculate(syncAutoTable = true) {
+      const dims = getDimensions();
 
-      $("calcAreaBadge").textContent = (((w * l) / 10000) * q).toFixed(2).replace(".", ",") + " m²";
-      $("calcPerimBadge").textContent = (((2 * (w + l)) / 100) * q).toFixed(2).replace(".", ",") + " m";
-      $("calcVolBadge").textContent = volL.toFixed(2).replace(".", ",") + " L";
-      $("epoxyRatioVal").textContent = ratioPct;
-      $("epoxyLitersText").textContent = resinL.toFixed(1).replace(".", ",") + " L";
+      document.getElementById('calcAreaBadge').textContent = `${fmtNum(dims.totalArea, 2)} m²`;
+      document.getElementById('calcPerimBadge').textContent = `${fmtNum(dims.totalPerim, 2)} m`;
+      const volWrap = document.getElementById('calcVolBadgeWrap');
+      if (dims.h > 0) {
+        volWrap.style.display = 'inline-flex';
+        document.getElementById('calcVolBadge').textContent = `${fmtNum(dims.totalVolLiters, 2)} L (${fmtNum(dims.totalVolM3, 3)} m³)`;
+      } else {
+        volWrap.style.display = 'none';
+      }
 
-      const raw = items.reduce((s, it) => s + (it.qty * it.price), 0);
-      const overheadPct = parseFloat($("overheadPct").value) || 0;
-      const profitPct = parseFloat($("profitPct").value) || 0;
-      const vatPct = parseFloat($("vatPct").value) || 0;
+      const epoxyLiters = dims.totalVolLiters * (state.epoxyRatio / 100);
+      document.getElementById('epoxyRatioVal').textContent = state.epoxyRatio;
+      document.getElementById('epoxyLitersText').textContent = `${fmtNum(epoxyLiters, 1)} L`;
 
-      const withOverhead = raw * (1 + overheadPct / 100);
-      const subTotal = withOverhead * (1 + profitPct / 100);
-      const netProfit = subTotal - withOverhead;
-      const vatAmt = subTotal * (vatPct / 100);
-      const grand = subTotal + vatAmt;
+      document.getElementById('paintAreaText').textContent = `${fmtNum(dims.totalArea * state.paintCoats, 2)} m² (${state.paintCoats} kat)`;
 
-      $("kpiCost").textContent = fmt(withOverhead);
-      $("kpiProfit").textContent = fmt(netProfit);
-      $("kpiTotal").textContent = fmt(grand);
+      if (syncAutoTable) {
+        document.querySelectorAll('#itemsBody tr').forEach((tr) => {
+          if (!tr.dataset.idx) return;
+          const idx = Number(tr.dataset.idx);
+          const it = state.items[idx];
+          if (!it) return;
+          if (it.type === 'm2' || it.type === 'perim') {
+            const q = it.type === 'm2' ? dims.totalArea : dims.totalPerim;
+            tr.querySelector('.item-qty').value = q.toFixed(2);
+            tr.querySelector('.line-total').textContent = fmtMoney.format(q * (Number(it.price) || 0));
+          }
+        });
+      }
 
-      $("pCompany").textContent = profile.name || "AtölyeTeklif";
-      $("pCompanyMeta").textContent = [profile.phone, profile.address].filter(Boolean).join(" • ");
-      $("pNo").textContent = $("quoteNo").value || "-";
-      $("pDate").textContent = $("quoteDate").value || "-";
-      $("pValid").textContent = $("validDays").value + " Gün";
-      $("pCustomer").textContent = $("customerName").value || "-";
-      $("pCustomerPhone").textContent = $("customerPhone").value || "";
-      $("pProject").textContent = $("projectTitle").value || "-";
-      $("pSub").textContent = fmt(subTotal);
-      $("pVatLabel").textContent = `KDV (%${vatPct})`;
-      $("pVat").textContent = fmt(vatAmt);
-      $("pGrand").textContent = fmt(grand);
+      let materialCost = 0;
+      const resolvedItems = state.items.map((it) => {
+        const q =
+          it.type === 'm2' ? dims.totalArea : it.type === 'perim' ? dims.totalPerim : Number(it.qty) || 0;
+        const total = q * (Number(it.price) || 0);
+        materialCost += total;
+        return { ...it, resolvedQty: q, resolvedTotal: total };
+      });
 
-      const notes = $("quoteNotes").value.trim();
-      $("pNotesBox").style.display = notes ? "block" : "none";
-      $("pNotesBox").textContent = "Not: " + notes;
-      $("pBankBox").style.display = profile.iban ? "block" : "none";
-      $("pBankBox").textContent = "IBAN: " + profile.iban;
+      const wastePct = parseFloat(document.getElementById('wastePct').value) || 0;
+      const wasteCost = materialCost * (wastePct / 100);
 
-      const ratio = raw > 0 ? subTotal / raw : 1;
-      $("pItems").innerHTML = items.map(it => {
-        const u = it.price * ratio;
-        return `<tr><td>${it.desc}</td><td style="text-align:right;">${it.qty}</td><td style="text-align:right;">${fmt(u)}</td><td style="text-align:right;">${fmt(u * it.qty)}</td></tr>`;
-      }).join("");
-      return { grand };
+      const laborInput = parseFloat(document.getElementById('laborCost').value) || 0;
+      const laborCost = state.laborMode === 'm2' ? laborInput * dims.totalArea : laborInput;
+
+      const extraCost = parseFloat(document.getElementById('extraCost').value) || 0;
+      const netCost = materialCost + wasteCost + laborCost + extraCost;
+
+      const marginPct = parseFloat(document.getElementById('marginPct').value) || 0;
+      let subTotalBeforeDisc = netCost * (1 + marginPct / 100);
+
+      const discVal = parseFloat(document.getElementById('discountVal').value) || 0;
+      const discountAmount =
+        state.discMode === 'pct' ? subTotalBeforeDisc * (Math.min(100, discVal) / 100) : Math.min(subTotalBeforeDisc, discVal);
+      let afterDiscount = Math.max(0, subTotalBeforeDisc - discountAmount);
+
+      const vatRate = parseFloat(document.getElementById('vatRate').value) || 0;
+      let vatAmount = afterDiscount * (vatRate / 100);
+      let grandTotal = afterDiscount + vatAmount;
+
+      if (state.roundTo > 0 && grandTotal > 0) {
+        grandTotal = Math.ceil(grandTotal / state.roundTo) * state.roundTo;
+        if (vatRate > 0) {
+          afterDiscount = grandTotal / (1 + vatRate / 100);
+          vatAmount = grandTotal - afterDiscount;
+        } else {
+          afterDiscount = grandTotal;
+        }
+      }
+
+      const netProfit = afterDiscount - netCost;
+      const realMarginPct = netCost > 0 ? (netProfit / netCost) * 100 : 0;
+
+      lastCalc = {
+        dims,
+        resolvedItems,
+        materialCost,
+        wasteCost,
+        laborCost,
+        extraCost,
+        netCost,
+        subTotalBeforeDisc,
+        discountAmount,
+        afterDiscount,
+        vatRate,
+        vatAmount,
+        grandTotal,
+        netProfit,
+        realMarginPct
+      };
+
+      document.getElementById('kpiNetCost').textContent = fmtMoney.format(netCost);
+      document.getElementById('kpiOfferPrice').textContent = fmtMoney.format(grandTotal);
+      document.getElementById('kpiProfit').textContent = fmtMoney.format(netProfit);
+      document.getElementById('kpiMarginSub').textContent = `Marj: %${fmtNum(realMarginPct, 1)}`;
+      document.getElementById('mobileTotalPrice').textContent = fmtMoney.format(grandTotal);
+
+      const sumForBar = Math.max(1, netCost + Math.max(0, netProfit));
+      const hasValues = netCost > 0 || netProfit > 0;
+      const pMat = hasValues ? (materialCost / sumForBar) * 100 : 0;
+      const pWaste = hasValues ? (wasteCost / sumForBar) * 100 : 0;
+      const pLabor = hasValues ? (laborCost / sumForBar) * 100 : 0;
+      const pExtra = hasValues ? (extraCost / sumForBar) * 100 : 0;
+      const pProfit = hasValues ? (Math.max(0, netProfit) / sumForBar) * 100 : 0;
+
+      document.getElementById('segMat').style.width = `${pMat}%`;
+      document.getElementById('segWaste').style.width = `${pWaste}%`;
+      document.getElementById('segLabor').style.width = `${pLabor}%`;
+      document.getElementById('segExtra').style.width = `${pExtra}%`;
+      document.getElementById('segProfit').style.width = `${pProfit}%`;
+
+      document.getElementById('distLegend').innerHTML = `
+        <span><i class="dot" style="background:#3b82f6"></i> Malzeme %${fmtNum(pMat, 0)}</span>
+        <span><i class="dot" style="background:#f59e0b"></i> Fire %${fmtNum(pWaste, 0)}</span>
+        <span><i class="dot" style="background:#8b5cf6"></i> İşçilik %${fmtNum(pLabor, 0)}</span>
+        <span><i class="dot" style="background:#64748b"></i> Ek %${fmtNum(pExtra, 0)}</span>
+        <span><i class="dot" style="background:#22c55e"></i> Kâr %${fmtNum(pProfit, 0)}</span>
+      `;
+
+      renderQuotePaper();
+    }
+
+    function renderQuotePaper() {
+      const p = state.profile;
+      const quoteNo = document.getElementById('quoteNo').value || nextQuoteNo();
+      const quoteDate = document.getElementById('quoteDate').value || todayISO();
+      const validDays = document.getElementById('validDays').value || 15;
+      const customerName = document.getElementById('customerName').value || '—';
+      const customerPhone = document.getElementById('customerPhone').value || '—';
+      const projectTitle = document.getElementById('projectTitle').value || '—';
+      const notes = document.getElementById('quoteNotes').value || '';
+
+      const logoImg = document.getElementById('qpLogoImg');
+      if (state.isPro && p.logo) {
+        logoImg.src = p.logo;
+        logoImg.style.display = 'block';
+      } else {
+        logoImg.style.display = 'none';
+      }
+
+      document.getElementById('qpCompanyName').textContent = p.name || 'Atölyeniz';
+      document.getElementById('qpCompanyMeta').innerHTML = [
+        p.phone ? `Tel: ${escapeHtml(p.phone)}` : '',
+        p.email ? escapeHtml(p.email) : '',
+        p.address ? escapeHtml(p.address) : ''
+      ]
+        .filter(Boolean)
+        .join(' • ');
+
+      document.getElementById('qpDocMeta').innerHTML = `
+        <div><strong>Teklif No:</strong> ${escapeHtml(quoteNo)}</div>
+        <div><strong>Tarih:</strong> ${formatDateTR(quoteDate)}</div>
+        <div><strong>Geçerlilik:</strong> ${addDaysTR(quoteDate, validDays)} (${validDays} gün)</div>
+      `;
+
+      document.getElementById('qpCustomerName').textContent = customerName;
+      document.getElementById('qpCustomerPhone').textContent = customerPhone;
+      document.getElementById('qpProjectTitle').textContent = projectTitle;
+
+      const d = lastCalc.dims;
+      const dimText = `${d.w}×${d.l}${d.h > 0 ? '×' + d.h : ''} ${state.unit} • ${d.qty} Adet (${fmtNum(d.totalArea, 2)} m²)`;
+      document.getElementById('qpProjectDims').textContent = dimText;
+
+      const tbody = document.getElementById('qpTableBody');
+      document.getElementById('pdfModeBadge').textContent = state.showDetails ? 'Detaylı görünüm' : 'Özet görünüm';
+
+      if (state.showDetails) {
+        if (lastCalc.resolvedItems.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="3" style="text-align:center;color:#64748b;">Kalem eklenmedi</td></tr>`;
+        } else {
+          const scale =
+            lastCalc.materialCost > 0
+              ? lastCalc.afterDiscount / lastCalc.materialCost
+              : 0;
+          tbody.innerHTML = lastCalc.resolvedItems
+            .map((it) => {
+              const unitTxt =
+                it.type === 'm2' ? 'm²' : it.type === 'perim' ? 'm' : it.type === 'liter' ? 'L/kg' : 'Adet';
+              const shownAmt = scale > 0 ? it.resolvedTotal * scale : 0;
+              return `
+                <tr>
+                  <td>${escapeHtml(it.name || 'Kalem')}</td>
+                  <td>${fmtNum(it.resolvedQty, 2)} ${unitTxt}</td>
+                  <td>${fmtMoney.format(shownAmt)}</td>
+                </tr>
+              `;
+            })
+            .join('');
+        }
+      } else {
+        tbody.innerHTML = `
+          <tr>
+            <td>
+              <strong>${escapeHtml(projectTitle === '—' ? 'Özel Ölçü İmalat Projesi' : projectTitle)}</strong>
+              <div style="font-size:11.5px;color:#64748b;margin-top:2px;">Özel ölçü üretim, işçilik ve malzeme dahil (${escapeHtml(dimText)})</div>
+            </td>
+            <td>${d.qty} Adet</td>
+            <td>${fmtMoney.format(lastCalc.subTotalBeforeDisc)}</td>
+          </tr>
+        `;
+      }
+
+      const totalsEl = document.getElementById('qpTotals');
+      let rows = '';
+      if (lastCalc.discountAmount > 0 && !state.showDetails) {
+        rows += `<div class="qp-total-row"><span>Ara Toplam</span><span>${fmtMoney.format(lastCalc.subTotalBeforeDisc)}</span></div>`;
+        rows += `<div class="qp-total-row" style="color:#dc2626;"><span>İndirim</span><span>-${fmtMoney.format(lastCalc.discountAmount)}</span></div>`;
+      } else {
+        rows += `<div class="qp-total-row"><span>Ara Toplam</span><span>${fmtMoney.format(lastCalc.afterDiscount)}</span></div>`;
+      }
+      rows += `<div class="qp-total-row"><span>KDV (%${lastCalc.vatRate})</span><span>${fmtMoney.format(lastCalc.vatAmount)}</span></div>`;
+      rows += `<div class="qp-grand-total"><span>GENEL TOPLAM</span><span>${fmtMoney.format(lastCalc.grandTotal)}</span></div>`;
+      totalsEl.innerHTML = rows;
+
+      const bankBox = document.getElementById('qpBankBox');
+      if (state.isPro && (p.iban || p.bank || p.tax)) {
+        bankBox.style.display = 'block';
+        bankBox.innerHTML = `
+          <strong>Ödeme &amp; Fatura Bilgileri</strong><br/>
+          ${p.bank ? escapeHtml(p.bank) + ' — ' : ''}${p.iban ? '<strong>IBAN:</strong> ' + escapeHtml(p.iban) : ''}
+          ${p.tax ? `<br/><strong>Vergi Bilgisi:</strong> ${escapeHtml(p.tax)}` : ''}
+        `;
+      } else {
+        bankBox.style.display = 'none';
+      }
+
+      const notesBox = document.getElementById('qpNotes');
+      if (notes.trim()) {
+        notesBox.style.display = 'block';
+        notesBox.innerHTML = `<strong>Notlar &amp; Şartlar</strong>\n${escapeHtml(notes)}`;
+      } else {
+        notesBox.style.display = 'none';
+      }
+
+      document.getElementById('qpWatermark').style.display = state.isPro ? 'none' : 'block';
+    }
+
+    function buildWhatsAppMessage() {
+      const p = state.profile;
+      const quoteNo = document.getElementById('quoteNo').value || nextQuoteNo();
+      const validDays = document.getElementById('validDays').value || 15;
+      const quoteDate = document.getElementById('quoteDate').value || todayISO();
+      const customerName = document.getElementById('customerName').value || 'Sayın Müşterimiz';
+      const projectTitle = document.getElementById('projectTitle').value || 'Özel Ölçü İmalat';
+      const d = lastCalc.dims;
+      const notes = document.getElementById('quoteNotes').value.trim();
+
+      let msg = `Merhaba ${customerName}, 👋\n\n`;
+      msg += `*${p.name || 'Atölyemiz'}* olarak hazırladığımız fiyat teklifimiz aşağıdadır:\n\n`;
+      msg += `📄 *Teklif No:* ${quoteNo}\n`;
+      msg += `🛠️ *Proje:* ${projectTitle}\n`;
+      msg += `📐 *Ölçü:* ${d.w}×${d.l}${d.h > 0 ? '×' + d.h : ''} ${state.unit} (${d.qty} Adet / ${fmtNum(d.totalArea, 2)} m²)\n`;
+      msg += `💰 *Genel Toplam:* ${fmtMoney.format(lastCalc.grandTotal)} ${lastCalc.vatRate > 0 ? '(KDV dahil)' : '(KDV hariç)'}\n`;
+      msg += `⏳ *Geçerlilik:* ${addDaysTR(quoteDate, validDays)} tarihine kadar\n`;
+      if (notes) {
+        msg += `\n📌 *Şartlar:*\n${notes}\n`;
+      }
+      if (p.phone) {
+        msg += `\n📞 İletişim: ${p.phone}\n`;
+      }
+      if (!state.isPro) {
+        msg += `\n_Bu teklif AtölyeTeklif ile hazırlandı._`;
+      }
+      return msg;
+    }
+
+    function openWhatsAppModal() {
+      document.getElementById('waMessagePreview').textContent = buildWhatsAppMessage();
+      document.getElementById('waModal').classList.add('open');
+    }
+
+    async function saveCurrentQuote() {
+      if (!state.isPro && state.monthlyCount >= FREE_QUOTA) {
+        showToast('Ücretsiz planda aylık 10 teklif sınırına ulaştınız. Planlar (Pro) sekmesinden Pro modunu açabilirsiniz.', 'error');
+        switchTab('planlar');
+        return;
+      }
+
+      const record = {
+        id: 'q-' + Date.now(),
+        quoteNo: document.getElementById('quoteNo').value || nextQuoteNo(),
+        date: document.getElementById('quoteDate').value || todayISO(),
+        validDays: Number(document.getElementById('validDays').value) || 15,
+        customerName: document.getElementById('customerName').value || 'İsimsiz Müşteri',
+        customerPhone: document.getElementById('customerPhone').value || '',
+        projectTitle: document.getElementById('projectTitle').value || 'Özel Ölçü Proje',
+        templateId: state.templateId,
+        unit: state.unit,
+        width: parseFloat(document.getElementById('dimWidth').value) || 0,
+        length: parseFloat(document.getElementById('dimLength').value) || 0,
+        height: parseFloat(document.getElementById('dimHeight').value) || 0,
+        qty: parseInt(document.getElementById('dimQty').value, 10) || 1,
+        wastePct: parseFloat(document.getElementById('wastePct').value) || 0,
+        laborMode: state.laborMode,
+        laborCost: parseFloat(document.getElementById('laborCost').value) || 0,
+        extraCost: parseFloat(document.getElementById('extraCost').value) || 0,
+        marginPct: parseFloat(document.getElementById('marginPct').value) || 0,
+        discMode: state.discMode,
+        discountVal: parseFloat(document.getElementById('discountVal').value) || 0,
+        vatRate: parseFloat(document.getElementById('vatRate').value) || 0,
+        roundTo: state.roundTo,
+        notes: document.getElementById('quoteNotes').value || '',
+        items: state.items.map((it) => ({ ...it })),
+        status: 'Taslak',
+        grandTotal: lastCalc.grandTotal,
+        netProfit: lastCalc.netProfit
+      };
+
+      state.history.unshift(record);
+      state.seq += 1;
+      if (!state.isPro) {
+        state.monthlyCount += 1;
+      }
+
+      await cloudSave('history', state.history);
+      await cloudSave('seq', state.seq);
+      await cloudSave('monthlyCount', state.monthlyCount);
+
+      syncProUI();
+      updateHistoryBadge();
+      showToast(`${record.quoteNo} numaralı teklif buluta kaydedildi!`, 'success');
+    }
+
+    function updateHistoryBadge() {
+      document.getElementById('historyCountBadge').textContent = state.history.length;
     }
 
     function renderHistory() {
-      const entries = Object.entries(quotes || {}).reverse();
-      $("historyCountBadge").textContent = entries.length;
-      if (!entries.length) {
-        $("historyBody").innerHTML = `<tr><td colspan="6" style="color:var(--text-muted);">Henüz kayıtlı teklif yok.</td></tr>`;
+      const search = (document.getElementById('historySearch').value || '').toLowerCase().trim();
+      const filtered = state.history.filter(
+        (q) =>
+          !search ||
+          (q.quoteNo || '').toLowerCase().includes(search) ||
+          (q.customerName || '').toLowerCase().includes(search) ||
+          (q.projectTitle || '').toLowerCase().includes(search)
+      );
+
+      let approvedRev = 0;
+      let pendingRev = 0;
+      state.history.forEach((q) => {
+        if (q.status === 'Onaylandı') approvedRev += Number(q.grandTotal) || 0;
+        if (q.status === 'Taslak' || q.status === 'Gönderildi') pendingRev += Number(q.grandTotal) || 0;
+      });
+
+      document.getElementById('statTotalCount').textContent = state.history.length;
+      document.getElementById('statApprovedRev').textContent = fmtMoney.format(approvedRev);
+      document.getElementById('statPendingRev').textContent = fmtMoney.format(pendingRev);
+
+      const tbody = document.getElementById('historyTableBody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#64748b;padding:28px;">Kayıtlı teklif bulunamadı.</td></tr>`;
         return;
       }
-      $("historyBody").innerHTML = entries.map(([id, q]) => `
-        <tr>
-          <td><strong>${q.no || "-"}</strong></td>
-          <td>${q.customer || "-"}</td>
-          <td>${q.project || "-"}</td>
-          <td>${q.date || "-"}</td>
-          <td><strong>${fmt(q.grand)}</strong></td>
-          <td>
-            <button class="btn btn-outline btn-sm" data-load="${id}">Aç</button>
-            <button class="btn btn-danger-soft btn-sm" data-rm="${id}">Sil</button>
-          </td>
-        </tr>
-      `).join("");
-      $("historyBody").querySelectorAll("[data-load]").forEach(b => {
-        b.onclick = () => {
-          const q = quotes[b.dataset.load];
-          $("quoteNo").value = q.no || ""; $("quoteDate").value = q.date || "";
-          $("customerName").value = q.customer || ""; $("customerPhone").value = q.phone || "";
-          $("projectTitle").value = q.project || "";
-          $("overheadPct").value = q.overheadPct ?? 10; $("profitPct").value = q.profitPct ?? 30;
-          $("vatPct").value = q.vatPct ?? 20; $("quoteNotes").value = q.notes || "";
-          items = q.items || []; renderItems(); recalc(); switchTab("hesapla");
-        };
-      });
-      $("historyBody").querySelectorAll("[data-rm]").forEach(b => {
-        b.onclick = async () => {
-          if (!confirm("Teklif silinsin mi?")) return;
-          await remove(ref(db, `users/${currentUser.uid}/quotes/${b.dataset.rm}`));
-          delete quotes[b.dataset.rm]; renderHistory();
-        };
+
+      tbody.innerHTML = filtered
+        .map(
+          (q) => `
+          <tr data-id="${escapeHtml(q.id)}">
+            <td><strong>${escapeHtml(q.quoteNo)}</strong></td>
+            <td>
+              <div style="font-weight:700;color:var(--navy);">${escapeHtml(q.customerName)}</div>
+              <div style="font-size:12px;color:var(--text-muted);">${escapeHtml(q.projectTitle)}</div>
+            </td>
+            <td>${formatDateTR(q.date)}</td>
+            <td><strong>${fmtMoney.format(q.grandTotal)}</strong></td>
+            <td style="color:var(--green-dark);font-weight:700;">${fmtMoney.format(q.netProfit || 0)}</td>
+            <td>
+              <select class="input input-sm status-select status-badge status-${escapeHtml(q.status)}" style="width:auto;padding:4px 8px;">
+                <option value="Taslak" ${q.status === 'Taslak' ? 'selected' : ''}>Taslak</option>
+                <option value="Gönderildi" ${q.status === 'Gönderildi' ? 'selected' : ''}>Gönderildi</option>
+                <option value="Onaylandı" ${q.status === 'Onaylandı' ? 'selected' : ''}>Onaylandı</option>
+                <option value="Reddedildi" ${q.status === 'Reddedildi' ? 'selected' : ''}>Reddedildi</option>
+              </select>
+            </td>
+            <td style="text-align:right;white-space:nowrap;">
+              <button type="button" class="btn btn-outline btn-sm load-quote-btn">Düzenle</button>
+              <button type="button" class="btn btn-danger-soft btn-sm del-quote-btn">Sil</button>
+            </td>
+          </tr>
+        `
+        )
+        .join('');
+
+      tbody.querySelectorAll('tr').forEach((tr) => {
+        const id = tr.dataset.id;
+        tr.querySelector('.status-select').addEventListener('change', async (e) => {
+          const target = state.history.find((x) => x.id === id);
+          if (!target) return;
+          target.status = e.target.value;
+          await cloudSave('history', state.history);
+          renderHistory();
+          showToast(`Durum "${target.status}" olarak güncellendi.`, 'success');
+        });
+        tr.querySelector('.load-quote-btn').addEventListener('click', () => {
+          const q = state.history.find((x) => x.id === id);
+          if (!q) return;
+          loadQuoteToForm(q);
+          switchTab('hesapla');
+          showToast(`${q.quoteNo} forma yüklendi.`, 'info');
+        });
+        tr.querySelector('.del-quote-btn').addEventListener('click', async () => {
+          state.history = state.history.filter((x) => x.id !== id);
+          await cloudSave('history', state.history);
+          updateHistoryBadge();
+          renderHistory();
+          showToast('Teklif kaydı silindi.', 'info');
+        });
       });
     }
 
-    function switchTab(tab) {
-      document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-      document.querySelectorAll(".tab-view").forEach(v => v.classList.toggle("active", v.id === `tab-${tab}`));
+    function loadQuoteToForm(q) {
+      state.templateId = q.templateId || 'epoksi';
+      state.unit = q.unit || 'cm';
+      state.laborMode = q.laborMode || 'fixed';
+      state.discMode = q.discMode || 'tl';
+      state.roundTo = q.roundTo || 0;
+      state.items = (q.items || []).map((it) => ({ ...it }));
+
+      document.getElementById('quoteNo').value = q.quoteNo;
+      document.getElementById('quoteDate').value = q.date || todayISO();
+      document.getElementById('validDays').value = q.validDays || 15;
+      document.getElementById('customerName').value = q.customerName || '';
+      document.getElementById('customerPhone').value = q.customerPhone || '';
+      document.getElementById('projectTitle').value = q.projectTitle || '';
+      document.getElementById('dimWidth').value = q.width || 0;
+      document.getElementById('dimLength').value = q.length || 0;
+      document.getElementById('dimHeight').value = q.height || '';
+      document.getElementById('dimQty').value = q.qty || 1;
+      document.getElementById('wastePct').value = q.wastePct || 0;
+      document.getElementById('wasteSlider').value = q.wastePct || 0;
+      document.getElementById('laborCost').value = q.laborCost || 0;
+      document.getElementById('extraCost').value = q.extraCost || 0;
+      document.getElementById('marginPct').value = q.marginPct || 0;
+      document.getElementById('marginSlider').value = Math.min(150, q.marginPct || 0);
+      document.getElementById('discountVal').value = q.discountVal || 0;
+      document.getElementById('vatRate').value = q.vatRate ?? 0;
+      document.getElementById('quoteNotes').value = q.notes || state.profile.defaultNotes || '';
+
+      document.querySelectorAll('[data-unit]').forEach((b) => b.classList.toggle('active', b.dataset.unit === state.unit));
+      document.querySelectorAll('.unit-label').forEach((el) => (el.textContent = state.unit));
+      document.querySelectorAll('[data-labor-mode]').forEach((b) => b.classList.toggle('active', b.dataset.laborMode === state.laborMode));
+      document.querySelectorAll('[data-disc-mode]').forEach((b) => b.classList.toggle('active', b.dataset.discMode === state.discMode));
+      document.querySelectorAll('[data-round]').forEach((b) => b.classList.toggle('active', Number(b.dataset.round) === state.roundTo));
+
+      document.getElementById('epoxyHelper').style.display = state.templateId === 'epoksi' ? 'flex' : 'none';
+      document.getElementById('paintHelper').style.display = state.templateId === 'boya' ? 'flex' : 'none';
+
+      renderTemplates();
+      renderItemsTable();
+      recalculate();
+    }
+
+    function loadProfileToForm() {
+      const p = state.profile;
+      document.getElementById('profName').value = p.name || '';
+      document.getElementById('profPhone').value = p.phone || '';
+      document.getElementById('profEmail').value = p.email || '';
+      document.getElementById('profTax').value = p.tax || '';
+      document.getElementById('profAddress').value = p.address || '';
+      document.getElementById('profBank').value = p.bank || '';
+      document.getElementById('profIban').value = p.iban || '';
+      document.getElementById('profDefaultNotes').value = p.defaultNotes || '';
+      const thumb = document.getElementById('profileLogoThumb');
+      thumb.innerHTML = p.logo ? `<img src="${p.logo}" alt="Logo" />` : 'Logo Yok';
+    }
+
+    async function saveProfileFromForm() {
+      state.profile = {
+        ...state.profile,
+        name: document.getElementById('profName').value.trim(),
+        phone: document.getElementById('profPhone').value.trim(),
+        email: document.getElementById('profEmail').value.trim(),
+        tax: document.getElementById('profTax').value.trim(),
+        address: document.getElementById('profAddress').value.trim(),
+        bank: document.getElementById('profBank').value.trim(),
+        iban: document.getElementById('profIban').value.trim(),
+        defaultNotes: document.getElementById('profDefaultNotes').value
+      };
+      await cloudSave('profile', state.profile);
+      renderQuotePaper();
+      showToast('Atölye profiliniz buluta kaydedildi.', 'success');
+    }
+
+    function syncProUI() {
+      const pill = document.getElementById('headerPlanPill');
+      const quota = document.getElementById('quotaChipText');
+      const toggle = document.getElementById('proToggleInput');
+      const label = document.getElementById('proToggleLabel');
+
+      toggle.checked = state.isPro;
+      if (state.isPro) {
+        pill.textContent = 'Pro';
+        pill.classList.add('pro');
+        quota.innerHTML = 'Teklif: <strong>Sınırsız</strong>';
+        label.textContent = 'Pro Modu Aktif';
+      } else {
+        pill.textContent = 'Ücretsiz';
+        pill.classList.remove('pro');
+        const left = Math.max(0, FREE_QUOTA - state.monthlyCount);
+        quota.innerHTML = `Kalan: <strong>${left}/${FREE_QUOTA}</strong>`;
+        label.textContent = 'Ücretsiz Mod';
+      }
+      renderQuotePaper();
+    }
+
+    function resetForm() {
+      state.items = [];
+      state.roundTo = 0;
+      document.getElementById('quoteNo').value = nextQuoteNo();
+      document.getElementById('quoteDate').value = todayISO();
+      document.getElementById('validDays').value = '15';
+      document.getElementById('customerName').value = '';
+      document.getElementById('customerPhone').value = '';
+      document.getElementById('projectTitle').value = '';
+      document.getElementById('dimWidth').value = '0';
+      document.getElementById('dimLength').value = '0';
+      document.getElementById('dimHeight').value = '';
+      document.getElementById('dimQty').value = '1';
+      document.getElementById('wastePct').value = '0';
+      document.getElementById('wasteSlider').value = '0';
+      document.getElementById('laborCost').value = '0';
+      document.getElementById('extraCost').value = '0';
+      document.getElementById('marginPct').value = '0';
+      document.getElementById('marginSlider').value = '0';
+      document.getElementById('discountVal').value = '0';
+      document.getElementById('vatRate').value = '0';
+      document.getElementById('quoteNotes').value = state.profile.defaultNotes || '';
+      document.querySelectorAll('[data-round]').forEach((b) => b.classList.toggle('active', Number(b.dataset.round) === 0));
+      document.querySelectorAll('[data-margin]').forEach((b) => b.classList.remove('active'));
+      applyTemplate(state.templateId, true);
+      showToast('Teklif formu sıfırlandı.', 'info');
+    }
+
+    function bindEvents() {
+      if (eventsBound) return;
+      eventsBound = true;
+
+      document.querySelectorAll('.nav-tab').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+      document.getElementById('brandHomeBtn').addEventListener('click', () => switchTab('hesapla'));
+      document.getElementById('quotaChipBtn').addEventListener('click', () => switchTab('planlar'));
+
+      const liveIds = [
+        'quoteNo', 'quoteDate', 'validDays', 'customerName', 'customerPhone',
+        'projectTitle', 'dimWidth', 'dimLength', 'dimHeight', 'dimQty',
+        'laborCost', 'extraCost', 'discountVal', 'vatRate', 'quoteNotes'
+      ];
+      liveIds.forEach((id) => {
+        document.getElementById(id).addEventListener('input', () => recalculate());
+        document.getElementById(id).addEventListener('change', () => recalculate());
+      });
+
+      document.querySelectorAll('[data-unit]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.unit = btn.dataset.unit;
+          document.querySelectorAll('[data-unit]').forEach((b) => b.classList.toggle('active', b === btn));
+          document.querySelectorAll('.unit-label').forEach((el) => (el.textContent = state.unit));
+          recalculate();
+        });
+      });
+
+      document.querySelectorAll('[data-labor-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.laborMode = btn.dataset.laborMode;
+          document.querySelectorAll('[data-labor-mode]').forEach((b) => b.classList.toggle('active', b === btn));
+          recalculate();
+        });
+      });
+
+      document.querySelectorAll('[data-disc-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.discMode = btn.dataset.discMode;
+          document.querySelectorAll('[data-disc-mode]').forEach((b) => b.classList.toggle('active', b === btn));
+          recalculate();
+        });
+      });
+
+      document.getElementById('epoxyRatioSlider').addEventListener('input', (e) => {
+        state.epoxyRatio = Number(e.target.value) || 0;
+        recalculate(false);
+      });
+      document.getElementById('applyEpoxyBtn').addEventListener('click', () => {
+        const d = getDimensions();
+        const liters = Number((d.totalVolLiters * (state.epoxyRatio / 100)).toFixed(1));
+        const epoxyItem = state.items.find((it) => it.name.toLowerCase().includes('epoksi') || it.name.toLowerCase().includes('reçine'));
+        if (epoxyItem) {
+          epoxyItem.type = 'liter';
+          epoxyItem.qty = liters;
+        } else {
+          state.items.push({ name: 'Epoksi Reçine', type: 'liter', qty: liters, price: 0 });
+        }
+        renderItemsTable();
+        recalculate();
+        showToast(`${fmtNum(liters, 1)} L reçine miktarı tabloya aktarıldı.`, 'success');
+      });
+
+      document.querySelectorAll('[data-coats]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.paintCoats = Number(btn.dataset.coats) || 2;
+          document.querySelectorAll('[data-coats]').forEach((b) => b.classList.toggle('active', b === btn));
+          recalculate(false);
+        });
+      });
+
+      document.getElementById('wasteSlider').addEventListener('input', (e) => {
+        document.getElementById('wastePct').value = e.target.value;
+        recalculate(false);
+      });
+      document.getElementById('wastePct').addEventListener('input', (e) => {
+        document.getElementById('wasteSlider').value = Math.min(40, Number(e.target.value) || 0);
+        recalculate(false);
+      });
+
+      document.getElementById('marginSlider').addEventListener('input', (e) => {
+        document.getElementById('marginPct').value = e.target.value;
+        document.querySelectorAll('[data-margin]').forEach((b) => b.classList.toggle('active', b.dataset.margin === e.target.value));
+        recalculate(false);
+      });
+      document.getElementById('marginPct').addEventListener('input', (e) => {
+        document.getElementById('marginSlider').value = Math.min(150, Number(e.target.value) || 0);
+        document.querySelectorAll('[data-margin]').forEach((b) => b.classList.toggle('active', b.dataset.margin === e.target.value));
+        recalculate(false);
+      });
+      document.querySelectorAll('[data-margin]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.margin;
+          document.getElementById('marginPct').value = val;
+          document.getElementById('marginSlider').value = Math.min(150, Number(val));
+          document.querySelectorAll('[data-margin]').forEach((b) => b.classList.toggle('active', b === btn));
+          recalculate(false);
+        });
+      });
+
+      document.querySelectorAll('[data-round]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.roundTo = Number(btn.dataset.round) || 0;
+          document.querySelectorAll('[data-round]').forEach((b) => b.classList.toggle('active', b === btn));
+          recalculate(false);
+        });
+      });
+
+      document.getElementById('addItemBtn').addEventListener('click', () => {
+        state.items.push({ name: '', type: 'fixed', qty: 1, price: 0 });
+        renderItemsTable();
+        recalculate();
+      });
+
+      document.getElementById('showDetailsToggle').addEventListener('change', (e) => {
+        state.showDetails = e.target.checked;
+        renderQuotePaper();
+      });
+
+      document.getElementById('whatsappBtn').addEventListener('click', openWhatsAppModal);
+      document.getElementById('mobileWaBtn').addEventListener('click', openWhatsAppModal);
+      document.getElementById('mobileScrollPdfBtn').addEventListener('click', () => {
+        document.getElementById('quotePaper').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      document.getElementById('printPdfBtn').addEventListener('click', () => {
+        window.print();
+      });
+      document.getElementById('saveQuoteBtn').addEventListener('click', saveCurrentQuote);
+      document.getElementById('resetQuoteBtn').addEventListener('click', resetForm);
+      document.getElementById('newQuoteTopBtn').addEventListener('click', resetForm);
+
+      document.getElementById('closeWaModalBtn').addEventListener('click', () => {
+        document.getElementById('waModal').classList.remove('open');
+      });
+      document.getElementById('waModal').addEventListener('click', (e) => {
+        if (e.target.id === 'waModal') e.target.classList.remove('open');
+      });
+      document.getElementById('copyWaTextBtn').addEventListener('click', () => {
+        const text = document.getElementById('waMessagePreview').textContent;
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Teklif metni panoya kopyalandı!', 'success');
+        } catch (e) {
+          showToast('Kopyalanamadı, metni elle seçebilirsiniz.', 'error');
+        }
+        document.body.removeChild(ta);
+      });
+      document.getElementById('openWaLinkBtn').addEventListener('click', () => {
+        const rawPhone = (document.getElementById('customerPhone').value || '').replace(/\D/g, '');
+        let phone = rawPhone;
+        if (phone.startsWith('0')) phone = '90' + phone.slice(1);
+        else if (phone.length === 10 && phone.startsWith('5')) phone = '90' + phone;
+        const text = encodeURIComponent(buildWhatsAppMessage());
+        const url = phone ? `https://wa.me/${phone}?text=${text}` : `https://wa.me/?text=${text}`;
+        window.open(url, '_blank', 'noopener');
+      });
+
+      document.getElementById('historySearch').addEventListener('input', renderHistory);
+      document.getElementById('clearHistoryBtn').addEventListener('click', async () => {
+        state.history = [];
+        await cloudSave('history', []);
+        updateHistoryBadge();
+        renderHistory();
+        showToast('Teklif geçmişi temizlendi.', 'info');
+      });
+
+      document.getElementById('saveProfileBtn').addEventListener('click', saveProfileFromForm);
+      document.getElementById('logoFileInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async () => {
+          state.profile.logo = reader.result;
+          await cloudSave('profile', state.profile);
+          loadProfileToForm();
+          renderQuotePaper();
+          showToast('Logo yüklendi. Pro modu açıkken PDF çıktısında görünür.', 'success');
+        };
+        reader.readAsDataURL(file);
+      });
+      document.getElementById('removeLogoBtn').addEventListener('click', async () => {
+        state.profile.logo = '';
+        await cloudSave('profile', state.profile);
+        loadProfileToForm();
+        renderQuotePaper();
+        showToast('Logo kaldırıldı.', 'info');
+      });
+
+      const setPro = async (val) => {
+        state.isPro = Boolean(val);
+        await cloudSave('isPro', state.isPro);
+        syncProUI();
+        showToast(state.isPro ? 'Pro modu önizlemesi aktif edildi!' : 'Ücretsiz moda geçildi.', state.isPro ? 'success' : 'info');
+      };
+      document.getElementById('proToggleInput').addEventListener('change', (e) => setPro(e.target.checked));
+      document.getElementById('selectFreePlanBtn').addEventListener('click', () => setPro(false));
+      document.getElementById('selectProPlanBtn').addEventListener('click', () => setPro(true));
     }
 
     async function loadUserData() {
       try {
-        const snap = await get(ref(db, `users/${currentUser.uid}`));
+        const snap = await get(userRef(''));
         const data = snap.val() || {};
-        if (data.profile) {
-          profile = data.profile;
-          $("profName").value = profile.name || ""; $("profPhone").value = profile.phone || "";
-          $("profAddress").value = profile.address || ""; $("profIban").value = profile.iban || "";
-        }
-        quotes = data.quotes || {};
-      } catch (e) { console.warn("Veri okuma hatası:", e); }
-      renderHistory(); recalc();
+        state.profile = { ...DEFAULT_PROFILE, ...(data.profile || {}) };
+        state.history = Array.isArray(data.history) ? data.history : [];
+        state.isPro = Boolean(data.isPro);
+        state.monthlyCount = Number(data.monthlyCount) || 0;
+        state.seq = Number(data.seq) || 1;
+      } catch (e) {
+        console.warn('Bulut veri okuma hatası:', e);
+      }
+
+      document.getElementById('quoteNo').value = nextQuoteNo();
+      document.getElementById('quoteDate').value = todayISO();
+      document.getElementById('quoteNotes').value = state.profile.defaultNotes || '';
+      updateHistoryBadge();
+      applyTemplate('epoksi', true);
+      syncProUI();
     }
 
-    // Events
-    document.querySelectorAll(".nav-tab").forEach(b => b.onclick = () => switchTab(b.dataset.tab));
-    $("brandHomeBtn").onclick = () => switchTab("hesapla");
-    document.querySelectorAll(".seg-btn[data-unit]").forEach(b => {
-      b.onclick = () => {
-        dimUnit = b.dataset.unit;
-        document.querySelectorAll(".seg-btn[data-unit]").forEach(x => x.classList.toggle("active", x === b));
-        document.querySelectorAll(".unit-label").forEach(l => l.textContent = dimUnit);
-        recalc();
-      };
-    });
-    $("epoxyRatioSlider").oninput = recalc;
-    $("applyEpoxyBtn").onclick = () => {
-      const mul = dimUnit === "m" ? 100 : 1;
-      const w = (parseFloat($("dimWidth").value) || 0) * mul;
-      const l = (parseFloat($("dimLength").value) || 0) * mul;
-      const h = (parseFloat($("dimHeight").value) || 0) * mul;
-      const q = parseFloat($("dimQty").value) || 1;
-      const resinL = +((((w * l * h) / 1000) * q) * ((parseFloat($("epoxyRatioSlider").value) || 35) / 100)).toFixed(1);
-      const rItem = items.find(i => /reçine|epoksi/i.test(i.desc));
-      if (rItem) rItem.qty = resinL; else items.push({ desc: "Epoksi Reçine (L)", qty: resinL, price: 450 });
-      renderItems(); recalc();
-    };
-    $("addItemBtn").onclick = () => { items.push({ desc: "Yeni Kalem", qty: 1, price: 0 }); renderItems(); recalc(); };
-    const resetQuote = () => {
-      $("quoteNo").value = "TKL-" + new Date().getFullYear() + "-" + String(Object.keys(quotes).length + 1).padStart(3, "0");
-      $("customerName").value = ""; $("customerPhone").value = ""; $("projectTitle").value = ""; $("quoteNotes").value = "";
-      recalc(); switchTab("hesapla");
-    };
-    $("newQuoteTopBtn").onclick = resetQuote;
-    $("newQuoteHistoryBtn").onclick = resetQuote;
-    ["quoteNo","quoteDate","validDays","customerName","customerPhone","projectTitle","dimWidth","dimLength","dimHeight","dimQty","overheadPct","profitPct","vatPct","quoteNotes"].forEach(id => {
-      $(id).addEventListener("input", recalc);
-    });
-    $("printBtn").onclick = () => window.print();
-    $("waBtn").onclick = () => {
-      const { grand } = recalc();
-      const phone = ($("customerPhone").value || "").replace(/\D/g, "");
-      const txt = `Merhaba ${$("customerName").value || ""}, "${$("projectTitle").value || "proje"}" için hazırladığımız teklif tutarı: ${fmt(grand)}. ${$("quoteNotes").value || ""}`.trim();
-      window.open(`https://wa.me/${phone.startsWith("0") ? "90" + phone.slice(1) : phone}?text=${encodeURIComponent(txt)}`, "_blank");
-    };
-    $("saveQuoteBtn").onclick = async () => {
-      if (!currentUser) return;
-      const { grand } = recalc();
-      const payload = {
-        no: $("quoteNo").value, date: $("quoteDate").value, customer: $("customerName").value,
-        phone: $("customerPhone").value, project: $("projectTitle").value,
-        overheadPct: +$("overheadPct").value, profitPct: +$("profitPct").value, vatPct: +$("vatPct").value,
-        notes: $("quoteNotes").value, items, grand
-      };
-      const newRef = push(ref(db, `users/${currentUser.uid}/quotes`));
-      await set(newRef, payload);
-      quotes[newRef.key] = payload; renderHistory(); alert("Teklif buluta kaydedildi!");
-    };
-    $("saveProfileBtn").onclick = async () => {
-      if (!currentUser) return;
-      profile = { name: $("profName").value, phone: $("profPhone").value, address: $("profAddress").value, iban: $("profIban").value };
-      await set(ref(db, `users/${currentUser.uid}/profile`), profile);
-      recalc(); alert("Profil kaydedildi!");
-    };
-
-    // Auth
-    $("loginForm").onsubmit = async (e) => {
-      e.preventDefault();
-      $("authError").style.display = "none";
-      const u = $("loginUsername").value.trim();
-      const email = u.includes("@") ? u : `${u}@atolyeteklif.local`;
-      try {
-        await signInWithEmailAndPassword(auth, email, $("loginPassword").value);
-      } catch (err) {
-        $("authError").textContent = "Kullanıcı adı veya şifre hatalı.";
-        $("authError").style.display = "block";
+    // Auth zaman aşımı koruması
+    const loadingGuard = setTimeout(() => {
+      const loader = document.getElementById('authLoading');
+      if (loader && loader.style.display !== 'none') {
+        loader.style.display = 'none';
+        document.getElementById('authScreen').style.display = 'flex';
       }
-    };
-    $("logoutBtn").onclick = () => signOut(auth);
+    }, 4000);
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById('authError');
+      errBox.style.display = 'none';
+      const u = document.getElementById('loginUsername').value.trim();
+      const email = u.includes('@') ? u : `${u}@atolyeteklif.local`;
+      const p = document.getElementById('loginPassword').value;
+      try {
+        await signInWithEmailAndPassword(auth, email, p);
+      } catch (err) {
+        errBox.textContent = 'Kullanıcı adı veya şifre hatalı.';
+        errBox.style.display = 'block';
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => signOut(auth));
 
     onAuthStateChanged(auth, async (user) => {
       clearTimeout(loadingGuard);
-      $("authLoading").style.display = "none";
+      document.getElementById('authLoading').style.display = 'none';
       if (user) {
         currentUser = user;
-        $("activeUserLabel").textContent = (user.email || "").replace("@atolyeteklif.local", "");
-        $("authScreen").style.display = "none";
-        $("appShell").style.display = "block";
-        $("quoteDate").value = new Date().toISOString().slice(0, 10);
-        renderTemplates(); renderItems(); await loadUserData();
+        document.getElementById('activeUserLabel').textContent = (user.email || '').replace('@atolyeteklif.local', '');
+        document.getElementById('authScreen').style.display = 'none';
+        document.getElementById('appShell').style.display = 'block';
+        bindEvents();
+        await loadUserData();
       } else {
         currentUser = null;
-        $("authScreen").style.display = "flex";
-        $("appShell").style.display = "none";
+        document.getElementById('authScreen').style.display = 'flex';
+        document.getElementById('appShell').style.display = 'none';
       }
     });
   </script>
