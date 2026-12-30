@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AtölyeTeklif — Hızlı Maliyet &amp; Teklif Hesaplama</title>
-  <link rel="icon" type="image/png" href="favicon.png">
+	<link rel="icon" type="image/png" href="favicon.png">
   <style>
     :root {
       --navy: #0f172a;
@@ -3182,25 +3182,54 @@
     }
 
     async function loadUserData() {
-      try {
-        const snap = await get(userRef(''));
-        const data = snap.val() || {};
-        state.profile = { ...DEFAULT_PROFILE, ...(data.profile || {}) };
-        state.history = Array.isArray(data.history) ? data.history : [];
-        state.isPro = Boolean(data.isPro);
-        state.monthlyCount = Number(data.monthlyCount) || 0;
-        state.seq = Number(data.seq) || 1;
-      } catch (e) {
-        console.warn('Bulut veri okuma hatası:', e);
-      }
+  const cacheKey = `atolyeteklif_cache_${currentUser.uid}`;
 
+  // 1) Önce yerel önbellekten anında ekrana bas (0 bekleme)
+  try {
+    const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+    if (cached) {
+      state.profile = { ...DEFAULT_PROFILE, ...(cached.profile || {}) };
+      state.history = Array.isArray(cached.history) ? cached.history : [];
+      state.isPro = Boolean(cached.isPro);
+      state.monthlyCount = Number(cached.monthlyCount) || 0;
+      state.seq = Number(cached.seq) || 1;
       document.getElementById('quoteNo').value = nextQuoteNo();
       document.getElementById('quoteDate').value = todayISO();
       document.getElementById('quoteNotes').value = state.profile.defaultNotes || '';
       updateHistoryBadge();
-      applyTemplate('epoksi', true);
+      applyTemplate(state.templateId, true);
       syncProUI();
     }
+  } catch (e) {}
+
+  // 2) Arka planda Firebase'den güncel veriyi çek ve önbelleği yenile
+  try {
+    const snap = await get(userRef(''));
+    const data = snap.val() || {};
+    state.profile = { ...DEFAULT_PROFILE, ...(data.profile || {}) };
+    state.history = Array.isArray(data.history) ? data.history : [];
+    state.isPro = Boolean(data.isPro);
+    state.monthlyCount = Number(data.monthlyCount) || 0;
+    state.seq = Number(data.seq) || 1;
+
+    localStorage.setItem(cacheKey, JSON.stringify({
+      profile: state.profile,
+      history: state.history,
+      isPro: state.isPro,
+      monthlyCount: state.monthlyCount,
+      seq: state.seq
+    }));
+  } catch (e) {
+    console.warn('Bulut veri okuma hatası:', e);
+  }
+
+  document.getElementById('quoteNo').value = nextQuoteNo();
+  document.getElementById('quoteDate').value = todayISO();
+  document.getElementById('quoteNotes').value = state.profile.defaultNotes || '';
+  updateHistoryBadge();
+  applyTemplate(state.templateId, true);
+  syncProUI();
+}
 
     // Auth zaman aşımı koruması
     const loadingGuard = setTimeout(() => {
